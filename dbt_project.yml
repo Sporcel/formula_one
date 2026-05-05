@@ -38,11 +38,18 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   proyecto_civica:
     # Applies to all files under models/example/
-    staging:
-      +database: FORMULA1
-      +schema: SILVER
-      +materialized: view
-    marts:
-      +database: FORMULA1
-      +schema: GOLD  
+    silver:
+      +database: DEV_SILVER_DB
+      base:
+        +materialized: view
+        +schema: base
+      formula1:
+        +materialized: view
+        +schema: formula1  
+      core:
+        +materialized: table
+        +schema: core
+    gold:
+      +database: DEV_GOLD_DB
+      +schema: formula1   
       +materialized: table
