@@ -9,3 +9,13 @@ macros:
         description: >
           Nombre de la columna de texto sobre la que se aplicarán las reglas
           de limpieza de codificación.
+
+  - name: clean_nulls
+    description: '{{ doc("clean_nulls") }}'
+    arguments:
+      - name: column_name
+        type: string
+        description: >
+          Nombre de la columna o expresión SQL sobre la que se aplicarán las
+          reglas de limpieza de nulos representados como texto, como cadenas
+          vacías, '\N', 'NULL', 'N/A', 'NA', 'None' o valores equivalentes.
