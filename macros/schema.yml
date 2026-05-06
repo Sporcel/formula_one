@@ -1,0 +1,11 @@
+version: 2
+
+macros:
+  - name: clean_text
+    description: '{{ doc("clean_text") }}'
+    arguments:
+      - name: column_name
+        type: string
+        description: >
+          Nombre de la columna de texto sobre la que se aplicarán las reglas
+          de limpieza de codificación.
