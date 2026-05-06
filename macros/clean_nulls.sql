@@ -1,9 +1,11 @@
-{% macro clean_string_null(column_name) %}
+{% macro clean_nulls(column_name) %}
     case
         when {{ column_name }} is null then null
-        when trim(cast({{ column_name }} as varchar)) in (
+
+        when regexp_replace(trim(cast({{ column_name }} as varchar)), '[[:cntrl:]]', '') in (
             '',
             '\\N',
+            '\N',
             'NULL',
             'null',
             'N/A',
@@ -11,6 +13,7 @@
             'None',
             'none'
         ) then null
-        else trim(cast({{ column_name }} as varchar))
+
+        else regexp_replace(trim(cast({{ column_name }} as varchar)), '[[:cntrl:]]', '')
     end
 {% endmacro %}

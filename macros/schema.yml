@@ -17,5 +17,4 @@ macros:
         type: string
         description: >
           Nombre de la columna o expresión SQL sobre la que se aplicarán las
-          reglas de limpieza de nulos representados como texto, como cadenas
-          vacías, '\N', 'NULL', 'N/A', 'NA', 'None' o valores equivalentes.
+          reglas de limpieza de nulos representados como texto.
