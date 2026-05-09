@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: circuits_altitude
+    description: '{{ doc("circuits_altitude") }}'
+    columns:
+      - name: circuit_id
+        description: Identificador único del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: alt
+        description: Altitud del circuito.
+        
