@@ -6,23 +6,63 @@ WITH source AS (
 
 ),
 
+driver_name_corrections AS (
+
+    SELECT
+        CAST(DRIVER_ID AS NUMBER) AS DRIVER_ID,
+        FORENAME AS CORRECT_FORENAME,
+        SURNAME AS CORRECT_SURNAME
+
+    FROM {{ ref('driver_name_corrections') }}
+
+),
+
+cleaned AS (
+
+    SELECT
+        s.DRIVERID AS DRIVER_ID,
+        s.DRIVERREF AS DRIVER_REF,
+        s.NUMBER,
+
+        COALESCE(
+            c.CORRECT_FORENAME,
+            {{ clean_text('s.FORENAME') }}
+        ) AS FORENAME,
+
+        COALESCE(
+            c.CORRECT_SURNAME,
+            {{ clean_text('s.SURNAME') }}
+        ) AS SURNAME,
+
+        s.DOB,
+        s.NATIONALITY,
+        s.URL,
+        s.LOAD_TIMESTAMP
+
+    FROM source s
+
+    LEFT JOIN driver_name_corrections c
+        ON CAST(s.DRIVERID AS NUMBER) = c.DRIVER_ID
+
+),
+
 renamed AS (
 
     SELECT
-        DRIVERID AS DRIVER_ID,
-        DRIVERREF AS DRIVER_REF,
+        DRIVER_ID,
+        DRIVER_REF,
         NUMBER,
-        CODE,
 
-        {{ clean_text('FORENAME') }} AS FORENAME,
-        {{ clean_text('SURNAME') }} AS SURNAME,
+        {{ generate_driver_code('SURNAME') }} AS CODE,
 
+        FORENAME,
+        SURNAME,
         DOB,
         NATIONALITY,
         URL,
         LOAD_TIMESTAMP
 
-    FROM source
+    FROM cleaned
 
 )
 
