@@ -10,14 +10,14 @@ renamed AS (
     SELECT
         CIRCUITID AS circuit_id,
         CIRCUITREF AS circuit_ref,
-        NAME AS name,
-        LOCATION AS location,
-        COUNTRY AS country,
+        NAME,
+        LOCATION,
+        COUNTRY,
         LAT AS latitude,
         LNG AS longitude,
         ALT AS altitude,
-        URL AS url,
-        LOAD_TIMESTAMP AS load_timestamp
+        URL,
+        LOAD_TIMESTAMP
         
     FROM source
 
