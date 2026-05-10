@@ -12,12 +12,9 @@ seeds:
 
       - name: alt
         description: Altitud del circuito.
-        
-  - name: driver_name_corrections
-    description: >
-      Seed con correcciones manuales de nombres y apellidos de pilotos que
-      presentan problemas de codificación o acentuación en la fuente original.
 
+  - name: driver_name_corrections
+    description: '{{ doc("driver_name_corrections") }}'
     columns:
       - name: driver_id
         description: Identificador único del piloto que debe corregirse.
@@ -33,4 +30,4 @@ seeds:
       - name: surname
         description: Apellido corregido del piloto.
         tests:
-          - not_null      
+          - not_null
