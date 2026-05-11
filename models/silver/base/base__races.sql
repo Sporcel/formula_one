@@ -16,12 +16,12 @@ renamed AS (
         NAME,
         DATE,
 
-        -- TIME viene como VARCHAR en bronze.
-        -- Convertimos valores tipo '\N', '', 'NULL', etc. a NULL
-        -- y después lo casteamos a TIME.
-        TRY_TO_TIME({{ clean_nulls('TIME') }}) AS TIME,
+        COALESCE(
+            {{ clean_nulls('TIME') }},
+            'No disponible'
+        ) AS TIME,
 
-        {{ clean_nulls('URL') }} AS URL,
+        URL,
         LOAD_TIMESTAMP
 
     FROM source

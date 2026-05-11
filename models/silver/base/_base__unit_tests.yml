@@ -1,0 +1,100 @@
+version: 2
+
+unit_tests:
+  - name: test_drivers_name_corrections_and_code
+    description: >
+      Comprueba que el modelo base__drivers aplica correctamente las correcciones
+      manuales del seed driver_name_corrections y genera el CODE de tres letras
+      a partir del SURNAME corregido.
+    model: base__drivers
+    given:
+      - input: source('kaggle_f1', 'drivers')
+        rows:
+          - {
+              DRIVERID: 8,
+              DRIVERREF: 'raikkonen',
+              NUMBER: 7,
+              CODE: null,
+              FORENAME: 'Kimi',
+              SURNAME: 'R_ikk_nen',
+              DOB: '1979-10-17',
+              NATIONALITY: 'Finnish',
+              URL: null,
+              LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+            }
+          - {
+              DRIVERID: 815,
+              DRIVERREF: 'perez',
+              NUMBER: 11,
+              CODE: null,
+              FORENAME: 'Sergio',
+              SURNAME: 'Perez',
+              DOB: '1990-01-26',
+              NATIONALITY: 'Mexican',
+              URL: null,
+              LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+            }
+          - {
+              DRIVERID: 1,
+              DRIVERREF: 'hamilton',
+              NUMBER: 44,
+              CODE: null,
+              FORENAME: 'Lewis',
+              SURNAME: 'Hamilton',
+              DOB: '1985-01-07',
+              NATIONALITY: 'British',
+              URL: null,
+              LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+            }
+
+      - input: ref('driver_name_corrections')
+        rows:
+          - {
+              driver_id: 8,
+              forename: 'Kimi',
+              surname: 'Räikkönen'
+            }
+          - {
+              driver_id: 815,
+              forename: 'Sergio',
+              surname: 'Pérez'
+            }
+
+    expect:
+      rows:
+        - {
+            DRIVER_ID: 8,
+            DRIVER_REF: 'raikkonen',
+            NUMBER: 7,
+            CODE: 'RAI',
+            FORENAME: 'Kimi',
+            SURNAME: 'Räikkönen',
+            DOB: '1979-10-17',
+            NATIONALITY: 'Finnish',
+            URL: null,
+            LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+          }
+        - {
+            DRIVER_ID: 815,
+            DRIVER_REF: 'perez',
+            NUMBER: 11,
+            CODE: 'PER',
+            FORENAME: 'Sergio',
+            SURNAME: 'Pérez',
+            DOB: '1990-01-26',
+            NATIONALITY: 'Mexican',
+            URL: null,
+            LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+          }
+        - {
+            DRIVER_ID: 1,
+            DRIVER_REF: 'hamilton',
+            NUMBER: 44,
+            CODE: 'HAM',
+            FORENAME: 'Lewis',
+            SURNAME: 'Hamilton',
+            DOB: '1985-01-07',
+            NATIONALITY: 'British',
+            URL: null,
+            LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+          }
