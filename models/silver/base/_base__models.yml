@@ -1,0 +1,448 @@
+version: 2
+
+models:
+  - name: base__circuits
+    description: Modelo base de circuitos de Fórmula 1 en la capa silver.
+    columns:
+      - name: CIRCUIT_ID
+        description: Identificador único del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: CIRCUIT_REF
+        description: Referencia textual del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: NAME
+        description: Nombre del circuito.
+        tests:
+          - not_null
+
+      - name: COUNTRY
+        description: País del circuito.
+        tests:
+          - not_null
+
+  - name: base__constructors
+    description: Modelo base de constructores o escuderías.
+    columns:
+      - name: CONSTRUCTOR_ID
+        description: Identificador único del constructor.
+        tests:
+          - not_null
+          - unique
+
+      - name: CONSTRUCTOR_REF
+        description: Referencia textual del constructor.
+        tests:
+          - not_null
+          - unique
+
+      - name: NAME
+        description: Nombre del constructor.
+        tests:
+          - not_null
+
+      - name: NATIONALITY
+        description: Nacionalidad del constructor.
+        tests:
+          - not_null
+
+  - name: base__drivers
+    description: Modelo base de pilotos.
+    columns:
+      - name: DRIVER_ID
+        description: Identificador único del piloto.
+        tests:
+          - not_null
+          - unique
+
+      - name: DRIVER_REF
+        description: Referencia textual del piloto.
+        tests:
+          - not_null
+          - unique
+
+      - name: CODE
+        description: Código de tres letras generado a partir del apellido del piloto.
+        tests:
+          - not_null
+
+      - name: FORENAME
+        description: Nombre del piloto.
+        tests:
+          - not_null
+
+      - name: SURNAME
+        description: Apellido del piloto.
+        tests:
+          - not_null
+
+      - name: DOB
+        description: Fecha de nacimiento del piloto.
+        
+
+      - name: NATIONALITY
+        description: Nacionalidad del piloto.
+        tests:
+          - not_null
+
+  - name: base__races
+    description: Modelo base de carreras.
+    columns:
+      - name: RACE_ID
+        description: Identificador único de la carrera.
+        tests:
+          - not_null
+          - unique
+
+      - name: YEAR
+        description: Año de la temporada.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__seasons')
+                field: YEAR
+
+      - name: ROUND
+        description: Número de ronda dentro de la temporada.
+        tests:
+          - not_null
+
+      - name: CIRCUIT_ID
+        description: Identificador del circuito donde se celebra la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__circuits')
+                field: CIRCUIT_ID
+
+      - name: NAME
+        description: Nombre del Gran Premio.
+        tests:
+          - not_null
+
+      - name: DATE
+        description: Fecha de la carrera.
+        tests:
+          - not_null
+
+  - name: base__seasons
+    description: Modelo base de temporadas.
+    columns:
+      - name: YEAR
+        description: Año de la temporada.
+        tests:
+          - not_null
+          - unique
+
+      - name: URL
+        description: URL de referencia de la temporada.
+
+  - name: base__status
+    description: Modelo base de estados de finalización de carrera.
+    columns:
+      - name: STATUS_ID
+        description: Identificador único del estado.
+        tests:
+          - not_null
+          - unique
+
+      - name: STATUS
+        description: Descripción del estado.
+        tests:
+          - not_null
+
+  - name: base__results
+    description: Modelo base de resultados de pilotos por carrera.
+    columns:
+      - name: RESULT_ID
+        description: Identificador único del resultado.
+        tests:
+          - not_null
+          - unique
+
+      - name: RACE_ID
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: DRIVER_ID
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__drivers')
+                field: DRIVER_ID
+
+      - name: CONSTRUCTOR_ID
+        description: Identificador del constructor.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__constructors')
+                field: CONSTRUCTOR_ID
+
+      - name: STATUS_ID
+        description: Identificador del estado final del piloto en carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__status')
+                field: STATUS_ID
+
+      - name: POSITION_ORDER
+        description: Posición final ordenada del piloto.
+        tests:
+          - not_null
+
+      - name: POINTS
+        description: Puntos conseguidos por el piloto.
+        tests:
+          - not_null
+
+      - name: LAPS
+        description: Vueltas completadas por el piloto.
+        tests:
+          - not_null
+
+  - name: base__qualifying
+    description: Modelo base de resultados de clasificación.
+    columns:
+      - name: QUALIFY_ID
+        description: Identificador único del registro de clasificación.
+        tests:
+          - not_null
+          - unique
+
+      - name: RACE_ID
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: DRIVER_ID
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__drivers')
+                field: DRIVER_ID
+
+      - name: CONSTRUCTOR_ID
+        description: Identificador del constructor.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__constructors')
+                field: CONSTRUCTOR_ID
+
+      - name: POSITION
+        description: Posición obtenida en clasificación.
+        tests:
+          - not_null
+
+  - name: base__lap_times
+    description: Modelo base de tiempos por vuelta.
+    columns:
+      - name: RACE_ID
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: DRIVER_ID
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__drivers')
+                field: DRIVER_ID
+
+      - name: LAP
+        description: Número de vuelta.
+        tests:
+          - not_null
+
+      - name: POSITION
+        description: Posición del piloto en esa vuelta.
+        tests:
+          - not_null
+
+      - name: MILLISECONDS
+        description: Tiempo de vuelta en milisegundos.
+        tests:
+          - not_null
+
+  - name: base__pitstops
+    description: Modelo base de paradas en boxes.
+    columns:
+      - name: RACE_ID
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: DRIVER_ID
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__drivers')
+                field: DRIVER_ID
+
+      - name: STOP
+        description: Número de parada del piloto en la carrera.
+        tests:
+          - not_null
+
+      - name: LAP
+        description: Vuelta en la que se realiza la parada.
+        tests:
+          - not_null
+
+      - name: MILLISECONDS
+        description: Duración de la parada en milisegundos.
+        tests:
+          - not_null
+
+  - name: base__driver_standings
+    description: Modelo base de clasificación acumulada de pilotos.
+    columns:
+      - name: DRIVER_STANDINGS_ID
+        description: Identificador único del registro de clasificación de pilotos.
+        tests:
+          - not_null
+          - unique
+
+      - name: RACE_ID
+        description: Identificador de la carrera tras la que se calcula la clasificación.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: DRIVER_ID
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__drivers')
+                field: DRIVER_ID
+
+      - name: POINTS
+        description: Puntos acumulados del piloto.
+        tests:
+          - not_null
+
+      - name: POSITION
+        description: Posición acumulada del piloto en el campeonato.
+        tests:
+          - not_null
+
+      - name: WINS
+        description: Victorias acumuladas del piloto.
+        tests:
+          - not_null
+
+  - name: base__constructors_standings
+    description: Modelo base de clasificación acumulada de constructores.
+    columns:
+      - name: CONSTRUCTOR_STANDINGS_ID
+        description: Identificador único del registro de clasificación de constructores.
+        tests:
+          - not_null
+          - unique
+
+      - name: RACE_ID
+        description: Identificador de la carrera tras la que se calcula la clasificación.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: CONSTRUCTOR_ID
+        description: Identificador del constructor.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__constructors')
+                field: CONSTRUCTOR_ID
+
+      - name: POINTS
+        description: Puntos acumulados del constructor.
+        tests:
+          - not_null
+
+      - name: POSITION
+        description: Posición acumulada del constructor en el campeonato.
+        tests:
+          - not_null
+
+      - name: WINS
+        description: Victorias acumuladas del constructor.
+        tests:
+          - not_null
+
+  - name: base__constructor_results
+    description: Modelo base de resultados de constructores por carrera.
+    columns:
+      - name: CONSTRUCTOR_RESULTS_ID
+        description: Identificador único del resultado del constructor.
+        tests:
+          - not_null
+          - unique
+
+      - name: RACE_ID
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__races')
+                field: RACE_ID
+
+      - name: CONSTRUCTOR_ID
+        description: Identificador del constructor.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__constructors')
+                field: CONSTRUCTOR_ID
+
+      - name: POINTS
+        description: Puntos obtenidos por el constructor en la carrera.
+        tests:
+          - not_null
