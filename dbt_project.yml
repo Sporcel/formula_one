@@ -54,10 +54,17 @@ models:
 
 seeds:
   proyecto_civica:
+    +database: DEV_BRONZE_DB
+    +schema: seeds
+    +quote_columns: false
+
     circuits_altitude:
-      +database: DEV_BRONZE_DB
-      +schema: seeds
-      +quote_columns: false
       +column_types:
         circuit_id: number
         alt: number
+
+    driver_name_corrections:
+      +column_types:
+        driver_id: number
+        forename: varchar
+        surname: varchar
