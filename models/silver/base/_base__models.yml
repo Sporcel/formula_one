@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: base__circuits
-    description: Modelo base de circuitos de Fórmula 1 en la capa silver.
+    description: '{{ doc("base__circuits") }}'
     columns:
       - name: CIRCUIT_ID
         description: Identificador único del circuito.
@@ -27,7 +27,7 @@ models:
           - not_null
 
   - name: base__constructors
-    description: Modelo base de constructores o escuderías.
+    description: '{{ doc("base__constructors") }}'
     columns:
       - name: CONSTRUCTOR_ID
         description: Identificador único del constructor.
@@ -52,7 +52,7 @@ models:
           - not_null
 
   - name: base__drivers
-    description: Modelo base de pilotos.
+    description: '{{ doc("base__drivers") }}'
     columns:
       - name: DRIVER_ID
         description: Identificador único del piloto.
@@ -91,7 +91,7 @@ models:
           - not_null
 
   - name: base__races
-    description: Modelo base de carreras.
+    description: '{{ doc("base__races") }}'
     columns:
       - name: RACE_ID
         description: Identificador único de la carrera.
@@ -159,7 +159,7 @@ models:
           - not_null
 
   - name: base__results
-    description: Modelo base de resultados de pilotos por carrera.
+    description: '{{ doc("base__results") }}'
     columns:
       - name: RESULT_ID
         description: Identificador único del resultado.
@@ -219,7 +219,7 @@ models:
           - not_null
 
   - name: base__qualifying
-    description: Modelo base de resultados de clasificación.
+    description: '{{ doc("base__qualifying") }}'
     columns:
       - name: QUALIFY_ID
         description: Identificador único del registro de clasificación.

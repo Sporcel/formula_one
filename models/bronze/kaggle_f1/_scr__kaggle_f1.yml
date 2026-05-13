@@ -2,6 +2,7 @@ version: 2
 
 sources:
   - name: kaggle_f1
+    description: '{{ doc("kaggle_f1_source") }}'
     database: 'dev_bronze_db'
     tables:
       - name: circuits
