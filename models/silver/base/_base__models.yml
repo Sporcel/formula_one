@@ -133,7 +133,7 @@ models:
           - not_null
 
   - name: base__seasons
-    description: Modelo base de temporadas.
+    description: '{{ doc("base__seasons") }}'
     columns:
       - name: YEAR
         description: Año de la temporada.
@@ -145,7 +145,7 @@ models:
         description: URL de referencia de la temporada.
 
   - name: base__status
-    description: Modelo base de estados de finalización de carrera.
+    description: '{{ doc("base__status") }}'
     columns:
       - name: STATUS_ID
         description: Identificador único del estado.
@@ -260,7 +260,7 @@ models:
           - not_null
 
   - name: base__lap_times
-    description: Modelo base de tiempos por vuelta.
+    description: '{{ doc("base__lap_times") }}'
     columns:
       - name: RACE_ID
         description: Identificador de la carrera.
@@ -296,7 +296,7 @@ models:
           - not_null
 
   - name: base__pitstops
-    description: Modelo base de paradas en boxes.
+    description: '{{ doc("base__pitstops") }}'
     columns:
       - name: RACE_ID
         description: Identificador de la carrera.
@@ -332,7 +332,7 @@ models:
           - not_null
 
   - name: base__driver_standings
-    description: Modelo base de clasificación acumulada de pilotos.
+    description: '{{ doc("base__driver_standings") }}'
     columns:
       - name: DRIVER_STANDINGS_ID
         description: Identificador único del registro de clasificación de pilotos.
@@ -374,7 +374,7 @@ models:
           - not_null
 
   - name: base__constructors_standings
-    description: Modelo base de clasificación acumulada de constructores.
+    description: '{{ doc("base__constructor_standings") }}'
     columns:
       - name: CONSTRUCTOR_STANDINGS_ID
         description: Identificador único del registro de clasificación de constructores.
@@ -416,7 +416,7 @@ models:
           - not_null
 
   - name: base__constructor_results
-    description: Modelo base de resultados de constructores por carrera.
+    description: '{{ doc("base__constructor_results") }}'
     columns:
       - name: CONSTRUCTOR_RESULTS_ID
         description: Identificador único del resultado del constructor.
