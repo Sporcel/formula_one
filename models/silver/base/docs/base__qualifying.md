@@ -55,10 +55,10 @@ En esta fase no se transforma el dato.
 Renombra las columnas originales al estándar de Silver:
 
 ```sql
-QUALIFYID AS QUALIFY_ID,
-RACEID AS RACE_ID,
-DRIVERID AS DRIVER_ID,
-CONSTRUCTORID AS CONSTRUCTOR_ID
+QUALIFYID AS ID_QUALIFY,
+RACEID AS id_race,
+DRIVERID AS ID_DRIVER,
+CONSTRUCTORID AS ID_CONSTRUCTOR
 ```
 
 También mantiene columnas propias de la sesión de clasificación:
@@ -119,10 +119,10 @@ Por este motivo, `Q1`, `Q2` y `Q3` no deben rellenarse con valores artificiales 
 
 | Columna | Descripción |
 |---|---|
-| `QUALIFY_ID` | Identificador único del registro de clasificación. Procede de `QUALIFYID`. |
-| `RACE_ID` | Identificador de la carrera. Permite relacionar con `base__races`. |
-| `DRIVER_ID` | Identificador del piloto. Permite relacionar con `base__drivers`. |
-| `CONSTRUCTOR_ID` | Identificador del constructor. Permite relacionar con `base__constructors`. |
+| `ID_QUALIFY` | Identificador único del registro de clasificación. Procede de `QUALIFYID`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
+| `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `base__constructors`. |
 | `NUMBER` | Número del coche o piloto en la sesión. |
 | `POSITION` | Posición obtenida en clasificación. |
 | `Q1` | Tiempo registrado en la primera sesión de clasificación. |
@@ -141,13 +141,13 @@ una fila por piloto y carrera en sesión de clasificación
 La clave primaria lógica es:
 
 ```text
-QUALIFY_ID
+ID_QUALIFY
 ```
 
 Además, debería existir una única fila por combinación:
 
 ```text
-RACE_ID + DRIVER_ID
+id_race + ID_DRIVER
 ```
 
 ## Uso posterior
@@ -164,9 +164,9 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `RACE_ID`;
-- `base__drivers`, mediante `DRIVER_ID`;
-- `base__constructors`, mediante `CONSTRUCTOR_ID`.
+- `base__races`, mediante `id_race`;
+- `base__drivers`, mediante `ID_DRIVER`;
+- `base__constructors`, mediante `ID_CONSTRUCTOR`.
 
 ## Consideraciones para cálculos posteriores
 
@@ -188,15 +188,15 @@ ya que si falta alguna sesión significa que el piloto no llegó a esa fase.
 
 Se recomienda validar:
 
-- `QUALIFY_ID` no nulo;
-- `QUALIFY_ID` único;
-- `RACE_ID` no nulo;
-- `DRIVER_ID` no nulo;
-- `CONSTRUCTOR_ID` no nulo;
-- relación de `RACE_ID` con `base__races`;
-- relación de `DRIVER_ID` con `base__drivers`;
-- relación de `CONSTRUCTOR_ID` con `base__constructors`;
-- ausencia de duplicados por `RACE_ID + DRIVER_ID`.
+- `ID_QUALIFY` no nulo;
+- `ID_QUALIFY` único;
+- `id_race` no nulo;
+- `ID_DRIVER` no nulo;
+- `ID_CONSTRUCTOR` no nulo;
+- relación de `id_race` con `base__races`;
+- relación de `ID_DRIVER` con `base__drivers`;
+- relación de `ID_CONSTRUCTOR` con `base__constructors`;
+- ausencia de duplicados por `id_race + ID_DRIVER`.
 
 No se recomienda aplicar `not_null` a `Q1`, `Q2` o `Q3`, porque su ausencia puede representar una eliminación en una fase previa de clasificación.
 

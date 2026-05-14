@@ -50,8 +50,8 @@ Renombra las columnas originales para adaptarlas al estándar utilizado en Silve
 
 ```sql
 DRIVERSTANDINGSID AS DRIVER_STANDINGS_ID,
-RACEID AS RACE_ID,
-DRIVERID AS DRIVER_ID,
+RACEID AS id_race,
+DRIVERID AS ID_DRIVER,
 POSITIONTEXT AS POSITION_TEXT
 ```
 
@@ -67,8 +67,8 @@ También conserva:
 | Columna | Descripción |
 |---|---|
 | `DRIVER_STANDINGS_ID` | Identificador único del registro de clasificación de pilotos. Procede de `DRIVERSTANDINGSID`. |
-| `RACE_ID` | Identificador de la carrera tras la cual se calcula la clasificación. Permite relacionar con `base__races`. |
-| `DRIVER_ID` | Identificador del piloto. Permite relacionar con `base__drivers`. |
+| `id_race` | Identificador de la carrera tras la cual se calcula la clasificación. Permite relacionar con `base__races`. |
+| `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
 | `POINTS` | Puntos acumulados del piloto en el campeonato hasta esa carrera. |
 | `POSITION` | Posición acumulada del piloto en el campeonato. |
 | `POSITION_TEXT` | Representación textual de la posición acumulada. |
@@ -92,7 +92,7 @@ DRIVER_STANDINGS_ID
 Además, debería existir una única fila por combinación:
 
 ```text
-RACE_ID + DRIVER_ID
+id_race + ID_DRIVER
 ```
 
 ## Interpretación de los datos
@@ -119,8 +119,8 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `RACE_ID`;
-- `base__drivers`, mediante `DRIVER_ID`.
+- `base__races`, mediante `id_race`;
+- `base__drivers`, mediante `ID_DRIVER`.
 
 ## Tests recomendados
 
@@ -128,11 +128,11 @@ Se recomienda validar:
 
 - `DRIVER_STANDINGS_ID` no nulo;
 - `DRIVER_STANDINGS_ID` único;
-- `RACE_ID` no nulo;
-- `DRIVER_ID` no nulo;
-- relación de `RACE_ID` con `base__races`;
-- relación de `DRIVER_ID` con `base__drivers`;
-- ausencia de duplicados por `RACE_ID + DRIVER_ID`.
+- `id_race` no nulo;
+- `ID_DRIVER` no nulo;
+- relación de `id_race` con `base__races`;
+- relación de `ID_DRIVER` con `base__drivers`;
+- ausencia de duplicados por `id_race + ID_DRIVER`.
 
 ## Consideraciones
 

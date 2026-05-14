@@ -59,8 +59,8 @@ En esta fase no se transforma el dato.
 Renombra las columnas originales y les da nombres más descriptivos:
 
 ```sql
-CIRCUITID AS circuit_id,
-CIRCUITREF AS circuit_ref,
+CIRCUITID AS id_circuit,
+CIRCUITREF AS ref_circuit,
 LAT AS latitude,
 LNG AS longitude,
 ALT AS altitude
@@ -71,7 +71,6 @@ También conserva:
 - `NAME`;
 - `LOCATION`;
 - `COUNTRY`;
-- `URL`;
 - `LOAD_TIMESTAMP`.
 
 ### 3. `altitude_seed`
@@ -80,7 +79,7 @@ Carga el seed `circuits_altitude` con los campos necesarios para completar altit
 
 ```sql
 SELECT
-    circuit_id,
+    id_circuit,
     alt AS seed_altitude
 FROM ref('circuits_altitude')
 ```
@@ -117,15 +116,14 @@ La regla es:
 
 | Columna | Descripción |
 |---|---|
-| `circuit_id` | Identificador único del circuito. Procede de `CIRCUITID`. |
-| `circuit_ref` | Referencia textual del circuito en la fuente original. |
+| `id_circuit` | Identificador único del circuito. Procede de `CIRCUITID`. |
+| `ref_circuit` | Referencia textual del circuito en la fuente original. |
 | `name` | Nombre del circuito limpio mediante `clean_text`. |
 | `location` | Ciudad o localización del circuito limpia mediante `clean_text`. |
 | `country` | País del circuito limpio mediante `clean_text`. |
 | `latitude` | Latitud geográfica del circuito. |
 | `longitude` | Longitud geográfica del circuito. |
 | `altitude` | Altitud del circuito. Se toma de Bronze o del seed `circuits_altitude` si falta. |
-| `url` | URL de referencia del circuito. |
 | `load_timestamp` | Fecha y hora de carga del registro en Bronze. |
 
 ## Grano del modelo
@@ -139,10 +137,10 @@ una fila por circuito
 La clave principal lógica es:
 
 ```text
-circuit_id
+id_circuit
 ```
 
-También se espera que `circuit_ref` sea único.
+También se espera que `ref_circuit` sea único.
 
 ## Reglas aplicadas
 
@@ -169,26 +167,26 @@ Este modelo se utiliza como base para:
 - dimensiones de circuitos;
 - análisis por país;
 - análisis geográfico;
-- relación con carreras mediante `circuit_id`;
+- relación con carreras mediante `id_circuit`;
 - construcción de localizaciones en `silver/core`;
 - visualización de circuitos en mapas;
 - análisis de rendimiento según altitud o localización.
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `circuit_id`.
+- `base__races`, mediante `id_circuit`.
 
 ## Tests recomendados
 
 Se recomienda validar:
 
-- `circuit_id` no nulo;
-- `circuit_id` único;
-- `circuit_ref` no nulo;
-- `circuit_ref` único;
+- `id_circuit` no nulo;
+- `id_circuit` único;
+- `ref_circuit` no nulo;
+- `ref_circuit` único;
 - `name` no nulo;
 - `country` no nulo;
-- relación posterior entre `base__races.CIRCUIT_ID` y `base__circuits.circuit_id`.
+- relación posterior entre `base__races.ID_CIRCUIT` y `base__circuits.id_circuit`.
 
 ## Consideraciones
 

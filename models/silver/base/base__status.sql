@@ -9,7 +9,7 @@ WITH source AS (
 renamed AS (
 
     SELECT
-        STATUSID AS STATUS_ID,
+        STATUSID AS ID_STATUS,
         STATUS,
         LOAD_TIMESTAMP
         

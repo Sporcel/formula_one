@@ -8,7 +8,7 @@ Este modelo parte de la tabla origen `source('kaggle_f1', 'status')` y genera un
 
 ## Objetivo
 
-El objetivo de `base__status` es preparar una tabla de referencia para interpretar el campo `STATUS_ID` de `base__results`.
+El objetivo de `base__status` es preparar una tabla de referencia para interpretar el campo `ID_STATUS` de `base__results`.
 
 Cada estado describe la situación final de un piloto en una carrera, por ejemplo:
 
@@ -53,7 +53,7 @@ En esta fase no se transforma el dato.
 Renombra las columnas originales para adaptarlas al estándar utilizado en Silver:
 
 ```sql
-STATUSID AS STATUS_ID
+STATUSID AS ID_STATUS
 ```
 
 También conserva:
@@ -65,7 +65,7 @@ También conserva:
 
 | Columna | Descripción |
 |---|---|
-| `STATUS_ID` | Identificador único del estado de finalización de carrera. Procede de `STATUSID`. |
+| `ID_STATUS` | Identificador único del estado de finalización de carrera. Procede de `STATUSID`. |
 | `STATUS` | Descripción del estado final del piloto en una carrera. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
@@ -80,7 +80,7 @@ una fila por estado de finalización
 La clave principal lógica es:
 
 ```text
-STATUS_ID
+ID_STATUS
 ```
 
 También se espera que `STATUS` represente una descripción única o casi única del estado.
@@ -92,7 +92,7 @@ Este modelo se utiliza principalmente para enriquecer `base__results`.
 La relación principal es:
 
 ```text
-base__results.STATUS_ID → base__status.STATUS_ID
+base__results.ID_STATUS → base__status.ID_STATUS
 ```
 
 Esto permite convertir un identificador numérico en una descripción interpretable para análisis y reporting.
@@ -101,10 +101,10 @@ Esto permite convertir un identificador numérico en una descripción interpreta
 
 Se recomienda validar:
 
-- `STATUS_ID` no nulo;
-- `STATUS_ID` único;
+- `ID_STATUS` no nulo;
+- `ID_STATUS` único;
 - `STATUS` no nulo;
-- relación desde `base__results.STATUS_ID` hacia `base__status.STATUS_ID`.
+- relación desde `base__results.ID_STATUS` hacia `base__status.ID_STATUS`.
 
 ## Consideraciones
 

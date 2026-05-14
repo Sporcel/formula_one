@@ -57,16 +57,16 @@ Renombra las columnas originales para adaptarlas al estándar utilizado en Silve
 Ejemplos:
 
 ```sql
-RESULTID AS RESULT_ID,
-RACEID AS RACE_ID,
-DRIVERID AS DRIVER_ID,
-CONSTRUCTORID AS CONSTRUCTOR_ID,
+RESULTID AS ID_RESULT,
+RACEID AS id_race,
+DRIVERID AS ID_DRIVER,
+CONSTRUCTORID AS ID_CONSTRUCTOR,
 POSITIONTEXT AS POSITION_TEXT,
 POSITIONORDER AS POSITION_ORDER,
 FASTESTLAP AS FASTEST_LAP,
 FASTESTLAPTIME AS FASTEST_LAP_TIME,
 FASTESTLAPSPEED AS FASTEST_LAP_SPEED,
-STATUSID AS STATUS_ID
+STATUSID AS ID_STATUS
 ```
 
 Este modelo no aplica métricas agregadas ni reglas analíticas avanzadas. Su objetivo es dejar la tabla preparada para joins y análisis posteriores.
@@ -82,23 +82,23 @@ una fila por piloto y carrera
 La clave primaria lógica es:
 
 ```text
-RESULT_ID
+ID_RESULT
 ```
 
 Además, para controlar duplicados, debería existir una única fila por combinación:
 
 ```text
-RACE_ID + DRIVER_ID
+id_race + ID_DRIVER
 ```
 
 ## Columnas resultantes
 
 | Columna | Descripción |
 |---|---|
-| `RESULT_ID` | Identificador único del resultado. Procede de `RESULTID`. |
-| `RACE_ID` | Identificador de la carrera. Permite relacionar con `base__races`. |
-| `DRIVER_ID` | Identificador del piloto. Permite relacionar con `base__drivers`. |
-| `CONSTRUCTOR_ID` | Identificador del constructor o escudería. Permite relacionar con `base__constructors`. |
+| `ID_RESULT` | Identificador único del resultado. Procede de `RESULTID`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
+| `ID_CONSTRUCTOR` | Identificador del constructor o escudería. Permite relacionar con `base__constructors`. |
 | `NUMBER` | Número del coche/piloto en la carrera. |
 | `GRID` | Posición de salida en parrilla. |
 | `POSITION` | Posición final registrada cuando está disponible. |
@@ -112,7 +112,7 @@ RACE_ID + DRIVER_ID
 | `RANK` | Ranking de vuelta rápida dentro de la carrera. |
 | `FASTEST_LAP_TIME` | Tiempo de la vuelta rápida del piloto. |
 | `FASTEST_LAP_SPEED` | Velocidad media de la vuelta rápida. |
-| `STATUS_ID` | Identificador del estado final del piloto en la carrera. Relaciona con `base__status`. |
+| `ID_STATUS` | Identificador del estado final del piloto en la carrera. Relaciona con `base__status`. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
 ## Campos de posición
@@ -159,25 +159,25 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `RACE_ID`;
-- `base__drivers`, mediante `DRIVER_ID`;
-- `base__constructors`, mediante `CONSTRUCTOR_ID`;
-- `base__status`, mediante `STATUS_ID`.
+- `base__races`, mediante `id_race`;
+- `base__drivers`, mediante `ID_DRIVER`;
+- `base__constructors`, mediante `ID_CONSTRUCTOR`;
+- `base__status`, mediante `ID_STATUS`.
 
 ## Tests recomendados
 
 Se recomienda validar:
 
-- `RESULT_ID` no nulo;
-- `RESULT_ID` único;
-- `RACE_ID` no nulo;
-- `DRIVER_ID` no nulo;
-- `CONSTRUCTOR_ID` no nulo;
-- relación de `RACE_ID` con `base__races`;
-- relación de `DRIVER_ID` con `base__drivers`;
-- relación de `CONSTRUCTOR_ID` con `base__constructors`;
-- relación de `STATUS_ID` con `base__status`;
-- ausencia de duplicados por `RACE_ID + DRIVER_ID`.
+- `ID_RESULT` no nulo;
+- `ID_RESULT` único;
+- `id_race` no nulo;
+- `ID_DRIVER` no nulo;
+- `ID_CONSTRUCTOR` no nulo;
+- relación de `id_race` con `base__races`;
+- relación de `ID_DRIVER` con `base__drivers`;
+- relación de `ID_CONSTRUCTOR` con `base__constructors`;
+- relación de `ID_STATUS` con `base__status`;
+- ausencia de duplicados por `id_race + ID_DRIVER`.
 
 ## Consideraciones
 

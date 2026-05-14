@@ -49,9 +49,9 @@ En esta fase no se transforma el dato.
 Renombra las columnas originales para adaptarlas al estándar utilizado en Silver:
 
 ```sql
-CONSTRUCTORRESULTSID AS CONSTRUCTOR_RESULTS_ID,
-RACEID AS RACE_ID,
-CONSTRUCTORID AS CONSTRUCTOR_ID
+CONSTRUCTORRESULTSID AS ID_CONSTRUCTOR_RESULTS,
+RACEID AS id_race,
+CONSTRUCTORID AS ID_CONSTRUCTOR
 ```
 
 También conserva:
@@ -63,9 +63,9 @@ También conserva:
 
 | Columna | Descripción |
 |---|---|
-| `CONSTRUCTOR_RESULTS_ID` | Identificador único del resultado del constructor. Procede de `CONSTRUCTORRESULTSID`. |
-| `RACE_ID` | Identificador de la carrera. Permite relacionar con `base__races`. |
-| `CONSTRUCTOR_ID` | Identificador del constructor. Permite relacionar con `base__constructors`. |
+| `ID_CONSTRUCTOR_RESULTS` | Identificador único del resultado del constructor. Procede de `CONSTRUCTORRESULTSID`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `base__constructors`. |
 | `POINTS` | Puntos obtenidos por el constructor en la carrera. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
@@ -80,13 +80,13 @@ una fila por constructor y carrera
 La clave primaria lógica es:
 
 ```text
-CONSTRUCTOR_RESULTS_ID
+ID_CONSTRUCTOR_RESULTS
 ```
 
 Además, debería existir una única fila por combinación:
 
 ```text
-RACE_ID + CONSTRUCTOR_ID
+id_race + ID_CONSTRUCTOR
 ```
 
 ## Uso posterior
@@ -101,20 +101,20 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `RACE_ID`;
-- `base__constructors`, mediante `CONSTRUCTOR_ID`.
+- `base__races`, mediante `id_race`;
+- `base__constructors`, mediante `ID_CONSTRUCTOR`.
 
 ## Tests recomendados
 
 Se recomienda validar:
 
-- `CONSTRUCTOR_RESULTS_ID` no nulo;
-- `CONSTRUCTOR_RESULTS_ID` único;
-- `RACE_ID` no nulo;
-- `CONSTRUCTOR_ID` no nulo;
-- relación de `RACE_ID` con `base__races`;
-- relación de `CONSTRUCTOR_ID` con `base__constructors`;
-- ausencia de duplicados por `RACE_ID + CONSTRUCTOR_ID`.
+- `ID_CONSTRUCTOR_RESULTS` no nulo;
+- `ID_CONSTRUCTOR_RESULTS` único;
+- `id_race` no nulo;
+- `ID_CONSTRUCTOR` no nulo;
+- relación de `id_race` con `base__races`;
+- relación de `ID_CONSTRUCTOR` con `base__constructors`;
+- ausencia de duplicados por `id_race + ID_CONSTRUCTOR`.
 
 ## Consideraciones
 

@@ -4,7 +4,7 @@ seeds:
   - name: circuits_altitude
     description: '{{ doc("circuits_altitude") }}'
     columns:
-      - name: circuit_id
+      - name: id_circuit
         description: Identificador único del circuito.
         tests:
           - not_null
@@ -16,7 +16,7 @@ seeds:
   - name: driver_name_corrections
     description: '{{ doc("driver_name_corrections") }}'
     columns:
-      - name: driver_id
+      - name: ID_DRIVER
         description: Identificador único del piloto que debe corregirse.
         tests:
           - not_null

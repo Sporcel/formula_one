@@ -54,8 +54,8 @@ En esta fase no se aplica ninguna transformación.
 Renombra las columnas originales para adaptarlas al estándar utilizado en Silver:
 
 ```sql
-CONSTRUCTORID AS CONSTRUCTOR_ID,
-CONSTRUCTORREF AS CONSTRUCTOR_REF
+CONSTRUCTORID AS ID_CONSTRUCTOR,
+CONSTRUCTORREF AS REF_CONSTRUCTOR
 ```
 
 También conserva:
@@ -69,11 +69,10 @@ También conserva:
 
 | Columna | Descripción |
 |---|---|
-| `CONSTRUCTOR_ID` | Identificador único del constructor. Procede de `CONSTRUCTORID`. |
-| `CONSTRUCTOR_REF` | Referencia textual única del constructor en la fuente original. |
+| `ID_CONSTRUCTOR` | Identificador único del constructor. Procede de `CONSTRUCTORID`. |
+| `REF_CONSTRUCTOR` | Referencia textual única del constructor en la fuente original. |
 | `NAME` | Nombre del constructor o escudería. |
 | `NATIONALITY` | Nacionalidad asociada al constructor. |
-| `URL` | URL de referencia del constructor. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
 ## Grano del modelo
@@ -87,10 +86,10 @@ una fila por constructor
 La clave principal lógica es:
 
 ```text
-CONSTRUCTOR_ID
+ID_CONSTRUCTOR
 ```
 
-También se espera que `CONSTRUCTOR_REF` sea único.
+También se espera que `REF_CONSTRUCTOR` sea único.
 
 ## Uso posterior
 
@@ -106,19 +105,19 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__results`, mediante `CONSTRUCTOR_ID`;
-- `base__qualifying`, mediante `CONSTRUCTOR_ID`;
-- `base__constructor_results`, mediante `CONSTRUCTOR_ID`;
-- `base__constructors_standings`, mediante `CONSTRUCTOR_ID`.
+- `base__results`, mediante `ID_CONSTRUCTOR`;
+- `base__qualifying`, mediante `ID_CONSTRUCTOR`;
+- `base__constructor_results`, mediante `ID_CONSTRUCTOR`;
+- `base__constructors_standings`, mediante `ID_CONSTRUCTOR`.
 
 ## Tests recomendados
 
 Se recomienda validar:
 
-- `CONSTRUCTOR_ID` no nulo;
-- `CONSTRUCTOR_ID` único;
-- `CONSTRUCTOR_REF` no nulo;
-- `CONSTRUCTOR_REF` único;
+- `ID_CONSTRUCTOR` no nulo;
+- `ID_CONSTRUCTOR` único;
+- `REF_CONSTRUCTOR` no nulo;
+- `REF_CONSTRUCTOR` único;
 - `NAME` no nulo;
 - `NATIONALITY` no nulo.
 

@@ -55,13 +55,12 @@ En esta fase no se aplica ninguna transformación.
 Renombra y estandariza las columnas principales:
 
 ```sql
-RACEID AS RACE_ID,
-CIRCUITID AS CIRCUIT_ID
+RACEID AS ID_RACE,
+CIRCUITID AS ID_CIRCUIT
 ```
 
 También conserva campos descriptivos como:
 
-- `YEAR`;
 - `ROUND`;
 - `NAME`;
 - `DATE`;
@@ -105,14 +104,12 @@ Esto permite que el campo `TIME` sea útil para visualización sin perder clarid
 
 | Columna | Descripción |
 |---|---|
-| `RACE_ID` | Identificador único de la carrera. Procede de `RACEID`. |
-| `YEAR` | Temporada en la que se disputa la carrera. |
+| `ID_RACE` | Identificador único de la carrera. Procede de `RACEID`. |
 | `ROUND` | Número de ronda dentro de la temporada. |
-| `CIRCUIT_ID` | Identificador del circuito donde se disputa la carrera. |
+| `ID_CIRCUIT` | Identificador del circuito donde se disputa la carrera. |
 | `NAME` | Nombre del Gran Premio. |
 | `DATE` | Fecha de celebración de la carrera. |
 | `TIME` | Hora de inicio de la carrera o `No disponible` si no está informada. |
-| `URL` | URL de referencia de la carrera o temporada. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
 ## Grano del modelo
@@ -126,16 +123,9 @@ una fila por carrera
 La clave principal lógica es:
 
 ```text
-RACE_ID
+ID_RACE
 ```
 
-También debería ser única la combinación:
-
-```text
-YEAR + ROUND
-```
-
-ya que cada temporada tiene una única carrera por ronda.
 
 ## Uso posterior
 
@@ -152,22 +142,21 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__circuits`, mediante `CIRCUIT_ID`;
-- `base__results`, mediante `RACE_ID`;
-- `base__qualifying`, mediante `RACE_ID`;
-- `base__lap_times`, mediante `RACE_ID`;
-- `base__pitstops`, mediante `RACE_ID`.
+- `base__circuits`, mediante `ID_CIRCUIT`;
+- `base__results`, mediante `ID_RACE`;
+- `base__qualifying`, mediante `ID_RACE`;
+- `base__lap_times`, mediante `ID_RACE`;
+- `base__pitstops`, mediante `ID_RACE`.
 
 ## Tests recomendados
 
 Se recomienda validar:
 
-- `RACE_ID` no nulo;
-- `RACE_ID` único;
-- `YEAR` no nulo;
+- `ID_RACE` no nulo;
+- `ID_RACE` único;
 - `ROUND` no nulo;
-- `CIRCUIT_ID` no nulo;
-- relación entre `CIRCUIT_ID` y `base__circuits`;
+- `ID_CIRCUIT` no nulo;
+- relación entre `ID_CIRCUIT` y `base__circuits`;
 - unicidad de `YEAR + ROUND`;
 - que `TIME` no quede nulo tras la limpieza.
 

@@ -49,8 +49,8 @@ En esta fase no se transforma el dato.
 Renombra las columnas originales para adaptarlas al estándar utilizado en Silver:
 
 ```sql
-RACEID AS RACE_ID,
-DRIVERID AS DRIVER_ID
+RACEID AS id_race,
+DRIVERID AS ID_DRIVER
 ```
 
 También conserva:
@@ -65,8 +65,8 @@ También conserva:
 
 | Columna | Descripción |
 |---|---|
-| `RACE_ID` | Identificador de la carrera. Permite relacionar con `base__races`. |
-| `DRIVER_ID` | Identificador del piloto. Permite relacionar con `base__drivers`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
 | `LAP` | Número de vuelta dentro de la carrera. |
 | `POSITION` | Posición del piloto al finalizar esa vuelta. |
 | `TIME` | Tiempo de vuelta en formato texto. |
@@ -84,7 +84,7 @@ una fila por carrera, piloto y vuelta
 La clave lógica compuesta es:
 
 ```text
-RACE_ID + DRIVER_ID + LAP
+id_race + ID_DRIVER + LAP
 ```
 
 Esta combinación debería identificar de forma única cada tiempo por vuelta.
@@ -117,20 +117,20 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `RACE_ID`;
-- `base__drivers`, mediante `DRIVER_ID`.
+- `base__races`, mediante `id_race`;
+- `base__drivers`, mediante `ID_DRIVER`.
 
 ## Tests recomendados
 
 Se recomienda validar:
 
-- `RACE_ID` no nulo;
-- `DRIVER_ID` no nulo;
+- `id_race` no nulo;
+- `ID_DRIVER` no nulo;
 - `LAP` no nulo;
 - `MILLISECONDS` no nulo cuando exista tiempo de vuelta;
-- relación de `RACE_ID` con `base__races`;
-- relación de `DRIVER_ID` con `base__drivers`;
-- ausencia de duplicados por `RACE_ID + DRIVER_ID + LAP`.
+- relación de `id_race` con `base__races`;
+- relación de `ID_DRIVER` con `base__drivers`;
+- ausencia de duplicados por `id_race + ID_DRIVER + LAP`.
 
 ## Consideraciones
 

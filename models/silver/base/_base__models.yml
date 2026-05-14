@@ -4,13 +4,13 @@ models:
   - name: base__circuits
     description: '{{ doc("base__circuits") }}'
     columns:
-      - name: CIRCUIT_ID
+      - name: id_circuit
         description: Identificador único del circuito.
         tests:
           - not_null
           - unique
 
-      - name: CIRCUIT_REF
+      - name: ref_circuit
         description: Referencia textual del circuito.
         tests:
           - not_null
@@ -29,13 +29,13 @@ models:
   - name: base__constructors
     description: '{{ doc("base__constructors") }}'
     columns:
-      - name: CONSTRUCTOR_ID
+      - name: ID_CONSTRUCTOR
         description: Identificador único del constructor.
         tests:
           - not_null
           - unique
 
-      - name: CONSTRUCTOR_REF
+      - name: REF_CONSTRUCTOR
         description: Referencia textual del constructor.
         tests:
           - not_null
@@ -54,13 +54,13 @@ models:
   - name: base__drivers
     description: '{{ doc("base__drivers") }}'
     columns:
-      - name: DRIVER_ID
+      - name: ID_DRIVER
         description: Identificador único del piloto.
         tests:
           - not_null
           - unique
 
-      - name: DRIVER_REF
+      - name: REF_DRIVER
         description: Referencia textual del piloto.
         tests:
           - not_null
@@ -93,7 +93,7 @@ models:
   - name: base__races
     description: '{{ doc("base__races") }}'
     columns:
-      - name: RACE_ID
+      - name: id_race
         description: Identificador único de la carrera.
         tests:
           - not_null
@@ -113,14 +113,14 @@ models:
         tests:
           - not_null
 
-      - name: CIRCUIT_ID
+      - name: id_circuit
         description: Identificador del circuito donde se celebra la carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__circuits')
-                field: CIRCUIT_ID
+                field: id_circuit
 
       - name: NAME
         description: Nombre del Gran Premio.
@@ -147,7 +147,7 @@ models:
   - name: base__status
     description: '{{ doc("base__status") }}'
     columns:
-      - name: STATUS_ID
+      - name: ID_STATUS
         description: Identificador único del estado.
         tests:
           - not_null
@@ -161,47 +161,47 @@ models:
   - name: base__results
     description: '{{ doc("base__results") }}'
     columns:
-      - name: RESULT_ID
+      - name: ID_RESULT
         description: Identificador único del resultado.
         tests:
           - not_null
           - unique
 
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: DRIVER_ID
+      - name: ID_DRIVER
         description: Identificador del piloto.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__drivers')
-                field: DRIVER_ID
+                field: ID_DRIVER
 
-      - name: CONSTRUCTOR_ID
+      - name: ID_CONSTRUCTOR
         description: Identificador del constructor.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__constructors')
-                field: CONSTRUCTOR_ID
+                field: ID_CONSTRUCTOR
 
-      - name: STATUS_ID
+      - name: ID_STATUS
         description: Identificador del estado final del piloto en carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__status')
-                field: STATUS_ID
+                field: ID_STATUS
 
       - name: POSITION_ORDER
         description: Posición final ordenada del piloto.
@@ -221,38 +221,38 @@ models:
   - name: base__qualifying
     description: '{{ doc("base__qualifying") }}'
     columns:
-      - name: QUALIFY_ID
+      - name: ID_QUALIFY
         description: Identificador único del registro de clasificación.
         tests:
           - not_null
           - unique
 
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: DRIVER_ID
+      - name: ID_DRIVER
         description: Identificador del piloto.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__drivers')
-                field: DRIVER_ID
+                field: ID_DRIVER
 
-      - name: CONSTRUCTOR_ID
+      - name: ID_CONSTRUCTOR
         description: Identificador del constructor.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__constructors')
-                field: CONSTRUCTOR_ID
+                field: ID_CONSTRUCTOR
 
       - name: POSITION
         description: Posición obtenida en clasificación.
@@ -262,23 +262,23 @@ models:
   - name: base__lap_times
     description: '{{ doc("base__lap_times") }}'
     columns:
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: DRIVER_ID
+      - name: ID_DRIVER
         description: Identificador del piloto.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__drivers')
-                field: DRIVER_ID
+                field: ID_DRIVER
 
       - name: LAP
         description: Número de vuelta.
@@ -298,23 +298,23 @@ models:
   - name: base__pitstops
     description: '{{ doc("base__pitstops") }}'
     columns:
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: DRIVER_ID
+      - name: ID_DRIVER
         description: Identificador del piloto.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__drivers')
-                field: DRIVER_ID
+                field: ID_DRIVER
 
       - name: STOP
         description: Número de parada del piloto en la carrera.
@@ -340,23 +340,23 @@ models:
           - not_null
           - unique
 
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera tras la que se calcula la clasificación.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: DRIVER_ID
+      - name: ID_DRIVER
         description: Identificador del piloto.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__drivers')
-                field: DRIVER_ID
+                field: ID_DRIVER
 
       - name: POINTS
         description: Puntos acumulados del piloto.
@@ -376,29 +376,29 @@ models:
   - name: base__constructors_standings
     description: '{{ doc("base__constructor_standings") }}'
     columns:
-      - name: CONSTRUCTOR_STANDINGS_ID
+      - name: ID_CONSTRUCTOR_STANDINGS
         description: Identificador único del registro de clasificación de constructores.
         tests:
           - not_null
           - unique
 
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera tras la que se calcula la clasificación.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: CONSTRUCTOR_ID
+      - name: ID_CONSTRUCTOR
         description: Identificador del constructor.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__constructors')
-                field: CONSTRUCTOR_ID
+                field: ID_CONSTRUCTOR
 
       - name: POINTS
         description: Puntos acumulados del constructor.
@@ -418,29 +418,29 @@ models:
   - name: base__constructor_results
     description: '{{ doc("base__constructor_results") }}'
     columns:
-      - name: CONSTRUCTOR_RESULTS_ID
+      - name: ID_CONSTRUCTOR_RESULTS
         description: Identificador único del resultado del constructor.
         tests:
           - not_null
           - unique
 
-      - name: RACE_ID
+      - name: id_race
         description: Identificador de la carrera.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__races')
-                field: RACE_ID
+                field: id_race
 
-      - name: CONSTRUCTOR_ID
+      - name: ID_CONSTRUCTOR
         description: Identificador del constructor.
         tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('base__constructors')
-                field: CONSTRUCTOR_ID
+                field: ID_CONSTRUCTOR
 
       - name: POINTS
         description: Puntos obtenidos por el constructor en la carrera.

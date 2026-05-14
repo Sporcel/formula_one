@@ -9,8 +9,8 @@ WITH source AS (
 renamed AS (
 
     SELECT
-        RACEID AS RACE_ID,
-        DRIVERID AS DRIVER_ID,
+        RACEID AS id_race,
+        DRIVERID AS ID_DRIVER,
         LAP,
         POSITION,
         TIME,

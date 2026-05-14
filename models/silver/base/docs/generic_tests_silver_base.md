@@ -37,7 +37,7 @@ Comprueba que una columna no tenga valores nulos.
 Ejemplo:
 
 ```yaml
-- name: DRIVER_ID
+- name: ID_DRIVER
   tests:
     - not_null
 ```
@@ -47,11 +47,11 @@ Se utiliza en columnas que deben estar siempre informadas, como identificadores 
 Ejemplos en el proyecto:
 
 ```text
-DRIVER_ID
-RACE_ID
-CONSTRUCTOR_ID
-RESULT_ID
-STATUS_ID
+ID_DRIVER
+id_race
+ID_CONSTRUCTOR
+ID_RESULT
+ID_STATUS
 ```
 
 ## `unique`
@@ -61,7 +61,7 @@ Comprueba que los valores de una columna no estén duplicados.
 Ejemplo:
 
 ```yaml
-- name: DRIVER_ID
+- name: ID_DRIVER
   tests:
     - unique
 ```
@@ -71,11 +71,11 @@ Se utiliza principalmente en claves primarias de modelos base.
 Ejemplos en el proyecto:
 
 ```text
-base__drivers.DRIVER_ID
-base__constructors.CONSTRUCTOR_ID
-base__circuits.CIRCUIT_ID
-base__races.RACE_ID
-base__results.RESULT_ID
+base__drivers.ID_DRIVER
+base__constructors.ID_CONSTRUCTOR
+base__circuits.id_circuit
+base__races.id_race
+base__results.ID_RESULT
 ```
 
 ## `relationships`
@@ -87,24 +87,24 @@ Sirve para validar integridad referencial entre modelos.
 Ejemplo:
 
 ```yaml
-- name: RACE_ID
+- name: id_race
   tests:
     - relationships:
         arguments:
           to: ref('base__races')
-          field: RACE_ID
+          field: id_race
 ```
 
-Este test asegura que todos los `RACE_ID` de una tabla dependiente existan en `base__races`.
+Este test asegura que todos los `id_race` de una tabla dependiente existan en `base__races`.
 
 Ejemplos en el proyecto:
 
 ```text
-base__results.RACE_ID → base__races.RACE_ID
-base__results.DRIVER_ID → base__drivers.DRIVER_ID
-base__results.CONSTRUCTOR_ID → base__constructors.CONSTRUCTOR_ID
-base__qualifying.RACE_ID → base__races.RACE_ID
-base__pitstops.DRIVER_ID → base__drivers.DRIVER_ID
+base__results.id_race → base__races.id_race
+base__results.ID_DRIVER → base__drivers.ID_DRIVER
+base__results.ID_CONSTRUCTOR → base__constructors.ID_CONSTRUCTOR
+base__qualifying.id_race → base__races.id_race
+base__pitstops.ID_DRIVER → base__drivers.ID_DRIVER
 ```
 
 ## Criterio aplicado

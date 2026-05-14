@@ -22,13 +22,13 @@ Centralizar en un único archivo las correcciones manuales de nombres de pilotos
 
 | Columna | Descripción |
 |---|---|
-| `driver_id` | Identificador único del piloto en la fuente original. |
+| `ID_DRIVER` | Identificador único del piloto en la fuente original. |
 | `forename` | Nombre corregido del piloto. |
 | `surname` | Apellido corregido del piloto. |
 
 ## Lógica de aplicación
 
-El seed se une con la tabla `drivers` mediante `driver_id`.
+El seed se une con la tabla `drivers` mediante `ID_DRIVER`.
 
 Si existe una fila en `driver_name_corrections` para un piloto, se utilizan los valores corregidos del seed.
 
@@ -64,8 +64,8 @@ Permite corregir los nombres antes de construir capas posteriores como dimension
 
 El seed debe cumplir las siguientes reglas:
 
-- `driver_id` no puede ser nulo.
-- `driver_id` debe ser único.
+- `ID_DRIVER` no puede ser nulo.
+- `ID_DRIVER` debe ser único.
 - `forename` no puede ser nulo.
 - `surname` no puede ser nulo.
 
@@ -94,6 +94,6 @@ dbt test --select driver_name_corrections
 ## Consideraciones
 
 Este seed no añade pilotos nuevos ni elimina registros existentes.  
-Solo proporciona valores corregidos para sustituir `FORENAME` y `SURNAME` en la capa silver cuando el `driver_id` coincide.
+Solo proporciona valores corregidos para sustituir `FORENAME` y `SURNAME` en la capa silver cuando el `ID_DRIVER` coincide.
 
 {% enddocs %}

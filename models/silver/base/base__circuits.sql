@@ -8,15 +8,14 @@ WITH source AS (
 renamed AS (
 
     SELECT
-        CIRCUITID AS circuit_id,
-        CIRCUITREF AS circuit_ref,
+        CIRCUITID AS id_circuit,
+        CIRCUITREF AS ref_circuit,
         NAME,
         LOCATION,
         COUNTRY,
         LAT AS latitude,
         LNG AS longitude,
         ALT AS altitude,
-        URL,
         LOAD_TIMESTAMP
         
     FROM source
@@ -26,7 +25,7 @@ renamed AS (
 altitude_seed AS (
 
     SELECT
-        circuit_id,
+        id_circuit,
         alt AS seed_altitude
     FROM {{ ref('circuits_altitude') }}
 
@@ -35,8 +34,8 @@ altitude_seed AS (
 cleaned AS (
 
     SELECT
-        r.circuit_id,
-        r.circuit_ref,
+        r.id_circuit,
+        r.ref_circuit,
 
         {{ clean_text('r.name') }} AS name,
         {{ clean_text('r.location') }} AS location,
@@ -50,12 +49,11 @@ cleaned AS (
             a.seed_altitude
         ) AS altitude,
 
-        r.url,
         r.load_timestamp
 
     FROM renamed r
     LEFT JOIN altitude_seed a
-        ON r.circuit_id = a.circuit_id
+        ON r.id_circuit = a.id_circuit
 
 )
 

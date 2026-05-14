@@ -9,10 +9,9 @@ WITH source AS (
 renamed AS (
 
     SELECT
-        RACEID AS RACE_ID,
-        YEAR,
+        RACEID AS ID_RACE,
         ROUND,
-        CIRCUITID AS CIRCUIT_ID,
+        CIRCUITID AS ID_CIRCUIT,
         NAME,
         DATE,
 
@@ -21,7 +20,6 @@ renamed AS (
             'No disponible'
         ) AS TIME,
 
-        URL,
         LOAD_TIMESTAMP
 
     FROM source

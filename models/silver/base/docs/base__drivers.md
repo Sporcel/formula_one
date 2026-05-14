@@ -72,7 +72,7 @@ En esta fase no se transforma el dato.
 Carga el seed de correcciones manuales y renombra sus campos para diferenciarlos de los originales:
 
 ```sql
-CAST(DRIVER_ID AS NUMBER) AS DRIVER_ID,
+CAST(ID_DRIVER AS NUMBER) AS ID_DRIVER,
 FORENAME AS CORRECT_FORENAME,
 SURNAME AS CORRECT_SURNAME
 ```
@@ -124,15 +124,14 @@ El código de piloto se genera a partir del apellido limpio/corregido, eliminand
 
 | Columna | Descripción |
 |---|---|
-| `DRIVER_ID` | Identificador único del piloto. Procede de `DRIVERID`. |
-| `DRIVER_REF` | Referencia textual del piloto en la fuente original. |
+| `ID_DRIVER` | Identificador único del piloto. Procede de `DRIVERID`. |
+| `REF_DRIVER` | Referencia textual del piloto en la fuente original. |
 | `NUMBER` | Número de carrera del piloto, cuando está disponible. |
 | `CODE` | Código de tres letras generado a partir del apellido limpio/corregido. |
 | `FORENAME` | Nombre del piloto limpio y corregido. |
 | `SURNAME` | Apellido del piloto limpio y corregido. |
 | `DOB` | Fecha de nacimiento del piloto. Se mantiene con el formato recibido desde Bronze. |
 | `NATIONALITY` | Nacionalidad del piloto. |
-| `URL` | URL de referencia del piloto. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
 ## Reglas aplicadas
@@ -175,7 +174,7 @@ una fila por piloto
 La clave principal lógica es:
 
 ```text
-DRIVER_ID
+ID_DRIVER
 ```
 
 ## Uso posterior
@@ -193,9 +192,9 @@ Este modelo se utiliza como base para:
 
 Se recomienda validar:
 
-- `DRIVER_ID` no nulo;
-- `DRIVER_ID` único;
-- `DRIVER_REF` no nulo;
+- `ID_DRIVER` no nulo;
+- `ID_DRIVER` único;
+- `REF_DRIVER` no nulo;
 - `FORENAME` no nulo;
 - `SURNAME` no nulo;
 - `CODE` no nulo para pilotos con apellido informado.

@@ -41,7 +41,7 @@ Comprobar que el modelo aplica correctamente:
 El modelo `base__drivers` sigue esta lógica:
 
 1. Lee los datos originales desde el source `drivers`.
-2. Cruza con el seed `driver_name_corrections` mediante `driver_id`.
+2. Cruza con el seed `driver_name_corrections` mediante `ID_DRIVER`.
 3. Si existe corrección manual, utiliza el `forename` y `surname` del seed.
 4. Si no existe corrección, mantiene el valor original limpiado con `clean_text`.
 5. Genera el campo `CODE` a partir del `SURNAME` final.

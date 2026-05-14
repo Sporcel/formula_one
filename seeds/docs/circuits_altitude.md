@@ -10,7 +10,7 @@ Este archivo contiene una relación entre cada circuito y su altitud asociada. S
 
 | Columna | Descripción |
 |---|---|
-| `circuit_id` | Identificador único del circuito. |
+| `id_circuit` | Identificador único del circuito. |
 | `alt` | Altitud del circuito. |
 
 ## Uso dentro del proyecto
@@ -19,13 +19,13 @@ Este seed puede utilizarse en el modelo `base__circuits` para sustituir, complet
 
 ```sql
 LEFT JOIN {{ ref('circuits_altitude') }} altitude
-    ON circuits.circuit_id = altitude.circuit_id
+    ON circuits.id_circuit = altitude.id_circuit
 ```
 
 ## Reglas de calidad
 
-- `circuit_id` no debe ser nulo.
-- `circuit_id` debe ser único.
+- `id_circuit` no debe ser nulo.
+- `id_circuit` debe ser único.
 
 
 {% enddocs %}

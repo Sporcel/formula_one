@@ -60,11 +60,11 @@ seeds:
 
     circuits_altitude:
       +column_types:
-        circuit_id: number
+        id_circuit: number
         alt: number
 
     driver_name_corrections:
       +column_types:
-        driver_id: number
+        ID_DRIVER: number
         forename: varchar
         surname: varchar

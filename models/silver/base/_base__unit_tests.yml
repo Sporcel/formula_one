@@ -50,12 +50,12 @@ unit_tests:
       - input: ref('driver_name_corrections')
         rows:
           - {
-              driver_id: 8,
+              ID_DRIVER: 8,
               forename: 'Kimi',
               surname: 'Räikkönen'
             }
           - {
-              driver_id: 815,
+              ID_DRIVER: 815,
               forename: 'Sergio',
               surname: 'Pérez'
             }
@@ -63,8 +63,8 @@ unit_tests:
     expect:
       rows:
         - {
-            DRIVER_ID: 8,
-            DRIVER_REF: 'raikkonen',
+            ID_DRIVER: 8,
+            REF_DRIVER: 'raikkonen',
             NUMBER: 7,
             CODE: 'RAI',
             FORENAME: 'Kimi',
@@ -75,8 +75,8 @@ unit_tests:
             LOAD_TIMESTAMP: '2024-01-01 00:00:00'
           }
         - {
-            DRIVER_ID: 815,
-            DRIVER_REF: 'perez',
+            ID_DRIVER: 815,
+            REF_DRIVER: 'perez',
             NUMBER: 11,
             CODE: 'PER',
             FORENAME: 'Sergio',
@@ -87,8 +87,8 @@ unit_tests:
             LOAD_TIMESTAMP: '2024-01-01 00:00:00'
           }
         - {
-            DRIVER_ID: 1,
-            DRIVER_REF: 'hamilton',
+            ID_DRIVER: 1,
+            REF_DRIVER: 'hamilton',
             NUMBER: 44,
             CODE: 'HAM',
             FORENAME: 'Lewis',
