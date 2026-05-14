@@ -14,7 +14,6 @@ renamed AS (
         CONSTRUCTORID AS ID_CONSTRUCTOR,
         POINTS,
         POSITION,
-        POSITIONTEXT AS POSITION_TEXT,
         WINS,
         LOAD_TIMESTAMP
 

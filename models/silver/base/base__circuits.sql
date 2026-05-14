@@ -25,8 +25,8 @@ renamed AS (
 altitude_seed AS (
 
     SELECT
-        id_circuit,
-        alt AS seed_altitude
+        CIRCUITID AS id_circuit,
+        ALT AS seed_altitude
     FROM {{ ref('circuits_altitude') }}
 
 ),
@@ -52,6 +52,7 @@ cleaned AS (
         r.load_timestamp
 
     FROM renamed r
+
     LEFT JOIN altitude_seed a
         ON r.id_circuit = a.id_circuit
 

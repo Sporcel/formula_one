@@ -60,7 +60,7 @@ seeds:
 
     circuits_altitude:
       +column_types:
-        id_circuit: number
+        circuitid: number
         alt: number
 
     driver_name_corrections:

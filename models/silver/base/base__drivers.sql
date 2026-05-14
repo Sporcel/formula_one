@@ -1,7 +1,6 @@
 WITH source AS (
 
     SELECT *
-
     FROM {{ source('kaggle_f1', 'drivers') }}
 
 ),
@@ -12,7 +11,6 @@ driver_name_corrections AS (
         CAST(ID_DRIVER AS NUMBER) AS ID_DRIVER,
         FORENAME AS CORRECT_FORENAME,
         SURNAME AS CORRECT_SURNAME
-
     FROM {{ ref('driver_name_corrections') }}
 
 ),
@@ -20,7 +18,7 @@ driver_name_corrections AS (
 cleaned AS (
 
     SELECT
-        s.DRIVERID AS ID_DRIVER,
+        CAST(s.DRIVERID AS NUMBER) AS ID_DRIVER,
         s.DRIVERREF AS REF_DRIVER,
         s.NUMBER,
 
@@ -48,19 +46,19 @@ cleaned AS (
 renamed AS (
 
     SELECT
-        ID_DRIVER,
-        REF_DRIVER,
-        NUMBER,
+        c.ID_DRIVER,
+        c.REF_DRIVER,
+        c.NUMBER,
 
-        {{ generate_driver_code('SURNAME') }} AS CODE,
+        {{ generate_driver_code('c.SURNAME') }} AS CODE,
 
-        FORENAME,
-        SURNAME,
-        DOB,
-        NATIONALITY,
-        LOAD_TIMESTAMP
+        c.FORENAME,
+        c.SURNAME,
+        c.DOB,
+        c.NATIONALITY,
+        c.LOAD_TIMESTAMP
 
-    FROM cleaned
+    FROM cleaned c
 
 )
 

@@ -4,7 +4,7 @@ seeds:
   - name: circuits_altitude
     description: '{{ doc("circuits_altitude") }}'
     columns:
-      - name: id_circuit
+      - name: circuitid
         description: Identificador único del circuito.
         tests:
           - not_null
