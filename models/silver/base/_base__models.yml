@@ -132,32 +132,6 @@ models:
         tests:
           - not_null
 
-  - name: base__seasons
-    description: '{{ doc("base__seasons") }}'
-    columns:
-      - name: YEAR
-        description: Año de la temporada.
-        tests:
-          - not_null
-          - unique
-
-      - name: URL
-        description: URL de referencia de la temporada.
-
-  - name: base__status
-    description: '{{ doc("base__status") }}'
-    columns:
-      - name: ID_STATUS
-        description: Identificador único del estado.
-        tests:
-          - not_null
-          - unique
-
-      - name: STATUS
-        description: Descripción del estado.
-        tests:
-          - not_null
-
   - name: base__results
     description: '{{ doc("base__results") }}'
     columns:
