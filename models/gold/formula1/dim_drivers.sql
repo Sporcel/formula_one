@@ -11,18 +11,7 @@ final AS (
 
     SELECT
         ID_DRIVER,
-        REF_DRIVER,
-
-        FORENAME,
-        SURNAME,
-        FORENAME || ' ' || SURNAME AS DRIVER_FULL_NAME,
-
-        NUMBER,
-        CODE,
-        DOB,
-        NATIONALITY,
-
-        LOAD_TIMESTAMP
+        FORENAME || ' ' || SURNAME AS DRIVER_FULL_NAME
 
     FROM drivers
 
