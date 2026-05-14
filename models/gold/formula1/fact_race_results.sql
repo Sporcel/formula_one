@@ -14,12 +14,22 @@ races AS (
 
 ),
 
+drivers AS (
+
+    SELECT *
+    FROM {{ ref('base__drivers') }}
+
+),
+
 final AS (
 
     SELECT
         r.ID_RESULT,
         r.ID_RACE,
         r.ID_DRIVER,
+
+        d.FORENAME || ' ' || d.SURNAME AS DRIVER_FULL_NAME,
+
         r.ID_CONSTRUCTOR,
         r.ID_STATUS,
 
@@ -27,7 +37,6 @@ final AS (
         ra.ID_CIRCUIT,
 
         r.GRID,
-
         TRY_TO_NUMBER(r.POSITION_ORDER) AS POSITION_ORDER,
 
         r.POINTS,
@@ -60,6 +69,9 @@ final AS (
 
     LEFT JOIN races ra
         ON r.ID_RACE = ra.ID_RACE
+
+    LEFT JOIN drivers d
+        ON r.ID_DRIVER = d.ID_DRIVER
 
     WHERE r.POSITION_ORDER IS NOT NULL
 
