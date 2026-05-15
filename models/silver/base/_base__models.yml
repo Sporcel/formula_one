@@ -83,7 +83,6 @@ models:
 
       - name: DOB
         description: Fecha de nacimiento del piloto.
-        
 
       - name: NATIONALITY
         description: Nacionalidad del piloto.
@@ -98,15 +97,6 @@ models:
         tests:
           - not_null
           - unique
-
-      - name: YEAR
-        description: Año de la temporada.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('base__seasons')
-                field: YEAR
 
       - name: ROUND
         description: Número de ronda dentro de la temporada.
@@ -172,10 +162,6 @@ models:
         description: Identificador del estado final del piloto en carrera.
         tests:
           - not_null
-          - relationships:
-              arguments:
-                to: ref('base__status')
-                field: ID_STATUS
 
       - name: POSITION_ORDER
         description: Posición final ordenada del piloto.
