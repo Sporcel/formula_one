@@ -1,6 +1,6 @@
-{% docs base__results %}
+{% docs stg__results %}
 
-# `base__results`
+# `stg__results`
 
 Modelo Silver Base que estandariza la información de resultados de carrera procedente de Bronze.
 
@@ -14,7 +14,7 @@ y genera una vista limpia con los resultados de cada piloto en cada Gran Premio.
 
 ## Objetivo
 
-El objetivo de `base__results` es preparar los resultados de carrera para análisis posteriores, aplicando principalmente:
+El objetivo de `stg__results` es preparar los resultados de carrera para análisis posteriores, aplicando principalmente:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -96,9 +96,9 @@ id_race + ID_DRIVER
 | Columna | Descripción |
 |---|---|
 | `ID_RESULT` | Identificador único del resultado. Procede de `RESULTID`. |
-| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `stg__races`. |
 | `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
-| `ID_CONSTRUCTOR` | Identificador del constructor o escudería. Permite relacionar con `base__constructors`. |
+| `ID_CONSTRUCTOR` | Identificador del constructor o escudería. Permite relacionar con `stg__constructors`. |
 | `NUMBER` | Número del coche/piloto en la carrera. |
 | `GRID` | Posición de salida en parrilla. |
 | `POSITION` | Posición final registrada cuando está disponible. |
@@ -112,7 +112,7 @@ id_race + ID_DRIVER
 | `RANK` | Ranking de vuelta rápida dentro de la carrera. |
 | `FASTEST_LAP_TIME` | Tiempo de la vuelta rápida del piloto. |
 | `FASTEST_LAP_SPEED` | Velocidad media de la vuelta rápida. |
-| `ID_STATUS` | Identificador del estado final del piloto en la carrera. Relaciona con `base__status`. |
+| `ID_STATUS` | Identificador del estado final del piloto en la carrera.
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
 
 ## Campos de posición
@@ -159,10 +159,10 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
+- `stg__races`, mediante `id_race`;
 - `base__drivers`, mediante `ID_DRIVER`;
-- `base__constructors`, mediante `ID_CONSTRUCTOR`;
-- `base__status`, mediante `ID_STATUS`.
+- `stg__constructors`, mediante `ID_CONSTRUCTOR`;
+
 
 ## Tests recomendados
 
@@ -173,10 +173,10 @@ Se recomienda validar:
 - `id_race` no nulo;
 - `ID_DRIVER` no nulo;
 - `ID_CONSTRUCTOR` no nulo;
-- relación de `id_race` con `base__races`;
+- relación de `id_race` con `stg__races`;
 - relación de `ID_DRIVER` con `base__drivers`;
-- relación de `ID_CONSTRUCTOR` con `base__constructors`;
-- relación de `ID_STATUS` con `base__status`;
+- relación de `ID_CONSTRUCTOR` con `stg__constructors`;
+- relación de `ID_STATUS`;
 - ausencia de duplicados por `id_race + ID_DRIVER`.
 
 ## Consideraciones

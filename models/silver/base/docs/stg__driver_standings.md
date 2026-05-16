@@ -1,6 +1,6 @@
-{% docs base__driver_standings %}
+{% docs stg__driver_standings %}
 
-# `base__driver_standings`
+# `stg__driver_standings`
 
 Modelo Silver Base que estandariza la información de clasificación acumulada de pilotos procedente de Bronze.
 
@@ -8,7 +8,7 @@ Este modelo parte de la tabla origen `source('kaggle_f1', 'driver_standings')` y
 
 ## Objetivo
 
-El objetivo de `base__driver_standings` es preparar la clasificación del campeonato de pilotos aplicando:
+El objetivo de `stg__driver_standings` es preparar la clasificación del campeonato de pilotos aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -67,7 +67,7 @@ También conserva:
 | Columna | Descripción |
 |---|---|
 | `DRIVER_STANDINGS_ID` | Identificador único del registro de clasificación de pilotos. Procede de `DRIVERSTANDINGSID`. |
-| `id_race` | Identificador de la carrera tras la cual se calcula la clasificación. Permite relacionar con `base__races`. |
+| `id_race` | Identificador de la carrera tras la cual se calcula la clasificación. Permite relacionar con `stg__races`. |
 | `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
 | `POINTS` | Puntos acumulados del piloto en el campeonato hasta esa carrera. |
 | `POSITION` | Posición acumulada del piloto en el campeonato. |
@@ -119,7 +119,7 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
+- `stg__races`, mediante `id_race`;
 - `base__drivers`, mediante `ID_DRIVER`.
 
 ## Tests recomendados
@@ -130,7 +130,7 @@ Se recomienda validar:
 - `DRIVER_STANDINGS_ID` único;
 - `id_race` no nulo;
 - `ID_DRIVER` no nulo;
-- relación de `id_race` con `base__races`;
+- relación de `id_race` con `stg__races`;
 - relación de `ID_DRIVER` con `base__drivers`;
 - ausencia de duplicados por `id_race + ID_DRIVER`.
 

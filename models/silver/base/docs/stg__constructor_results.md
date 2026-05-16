@@ -1,6 +1,6 @@
-{% docs base__constructor_results %}
+{% docs stg__constructor_results %}
 
-# `base__constructor_results`
+# `stg__constructor_results`
 
 Modelo Silver Base que estandariza la información de resultados de constructores procedente de Bronze.
 
@@ -64,7 +64,7 @@ También conserva:
 | Columna | Descripción |
 |---|---|
 | `ID_CONSTRUCTOR_RESULTS` | Identificador único del resultado del constructor. Procede de `CONSTRUCTORRESULTSID`. |
-| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `stg__races`. |
 | `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `base__constructors`. |
 | `POINTS` | Puntos obtenidos por el constructor en la carrera. |
 | `LOAD_TIMESTAMP` | Fecha y hora de carga del registro en Bronze. |
@@ -101,8 +101,8 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
-- `base__constructors`, mediante `ID_CONSTRUCTOR`.
+- `stg__races`, mediante `id_race`;
+- `stg__constructors`, mediante `ID_CONSTRUCTOR`.
 
 ## Tests recomendados
 
@@ -112,8 +112,8 @@ Se recomienda validar:
 - `ID_CONSTRUCTOR_RESULTS` único;
 - `id_race` no nulo;
 - `ID_CONSTRUCTOR` no nulo;
-- relación de `id_race` con `base__races`;
-- relación de `ID_CONSTRUCTOR` con `base__constructors`;
+- relación de `id_race` con `stg__races`;
+- relación de `ID_CONSTRUCTOR` con `stg__constructors`;
 - ausencia de duplicados por `id_race + ID_CONSTRUCTOR`.
 
 ## Consideraciones

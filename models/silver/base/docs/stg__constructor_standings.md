@@ -1,6 +1,6 @@
-{% docs base__constructor_standings %}
+{% docs stg__constructor_standings %}
 
-# `base__constructor_standings`
+# `stg__constructor_standings`
 
 Modelo Silver Base que estandariza la información de clasificación acumulada de constructores procedente de Bronze.
 
@@ -8,7 +8,7 @@ Este modelo parte de la tabla origen `source('kaggle_f1', 'constructor_standings
 
 ## Objetivo
 
-El objetivo de `base__constructor_standings` es preparar la clasificación del campeonato de constructores aplicando:
+El objetivo de `stg__constructor_standings` es preparar la clasificación del campeonato de constructores aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -67,8 +67,8 @@ También conserva:
 | Columna | Descripción |
 |---|---|
 | `ID_CONSTRUCTOR_STANDINGS` | Identificador único del registro de clasificación de constructores. Procede de `CONSTRUCTORSTANDINGSID`. |
-| `id_race` | Identificador de la carrera tras la cual se calcula la clasificación. Permite relacionar con `base__races`. |
-| `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `base__constructors`. |
+| `id_race` | Identificador de la carrera tras la cual se calcula la clasificación. Permite relacionar con `stg__races`. |
+| `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `stg__constructors`. |
 | `POINTS` | Puntos acumulados del constructor en el campeonato hasta esa carrera. |
 | `POSITION` | Posición acumulada del constructor en el campeonato. |
 | `POSITION_TEXT` | Representación textual de la posición acumulada. |
@@ -118,8 +118,8 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
-- `base__constructors`, mediante `ID_CONSTRUCTOR`.
+- `stg__races`, mediante `id_race`;
+- `stg__constructors`, mediante `ID_CONSTRUCTOR`.
 
 ## Tests recomendados
 
@@ -129,8 +129,8 @@ Se recomienda validar:
 - `ID_CONSTRUCTOR_STANDINGS` único;
 - `id_race` no nulo;
 - `ID_CONSTRUCTOR` no nulo;
-- relación de `id_race` con `base__races`;
-- relación de `ID_CONSTRUCTOR` con `base__constructors`;
+- relación de `id_race` con `stg__races`;
+- relación de `ID_CONSTRUCTOR` con `stg__constructors`;
 - ausencia de duplicados por `id_race + ID_CONSTRUCTOR`.
 
 ## Consideraciones

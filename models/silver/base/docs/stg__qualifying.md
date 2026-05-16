@@ -1,6 +1,6 @@
-{% docs base__qualifying %}
+{% docs stg__qualifying %}
 
-# `base__qualifying`
+# `stg__qualifying`
 
 Modelo Silver Base que limpia y estandariza la información de clasificación procedente de Bronze.
 
@@ -14,7 +14,7 @@ y genera una vista limpia con los resultados de clasificación de cada piloto po
 
 ## Objetivo
 
-El objetivo de `base__qualifying` es preparar los datos de clasificación aplicando:
+El objetivo de `stg__qualifying` es preparar los datos de clasificación aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - limpieza de valores nulos representados como texto;
@@ -120,9 +120,9 @@ Por este motivo, `Q1`, `Q2` y `Q3` no deben rellenarse con valores artificiales 
 | Columna | Descripción |
 |---|---|
 | `ID_QUALIFY` | Identificador único del registro de clasificación. Procede de `QUALIFYID`. |
-| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `stg__races`. |
 | `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
-| `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `base__constructors`. |
+| `ID_CONSTRUCTOR` | Identificador del constructor. Permite relacionar con `stg__constructors`. |
 | `NUMBER` | Número del coche o piloto en la sesión. |
 | `POSITION` | Posición obtenida en clasificación. |
 | `Q1` | Tiempo registrado en la primera sesión de clasificación. |
@@ -164,9 +164,9 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
+- `stg__races`, mediante `id_race`;
 - `base__drivers`, mediante `ID_DRIVER`;
-- `base__constructors`, mediante `ID_CONSTRUCTOR`.
+- `stg__constructors`, mediante `ID_CONSTRUCTOR`.
 
 ## Consideraciones para cálculos posteriores
 
@@ -193,9 +193,9 @@ Se recomienda validar:
 - `id_race` no nulo;
 - `ID_DRIVER` no nulo;
 - `ID_CONSTRUCTOR` no nulo;
-- relación de `id_race` con `base__races`;
+- relación de `id_race` con `stg__races`;
 - relación de `ID_DRIVER` con `base__drivers`;
-- relación de `ID_CONSTRUCTOR` con `base__constructors`;
+- relación de `ID_CONSTRUCTOR` con `stg__constructors`;
 - ausencia de duplicados por `id_race + ID_DRIVER`.
 
 No se recomienda aplicar `not_null` a `Q1`, `Q2` o `Q3`, porque su ausencia puede representar una eliminación en una fase previa de clasificación.

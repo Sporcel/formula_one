@@ -1,6 +1,6 @@
-{% docs base__constructors %}
+{% docs stg__constructors %}
 
-# `base__constructors`
+# `stg__constructors`
 
 Modelo Silver Base que estandariza la información de constructores procedente de Bronze.
 
@@ -14,7 +14,7 @@ y genera una vista limpia con los constructores o escuderías participantes en F
 
 ## Objetivo
 
-El objetivo de `base__constructors` es preparar la información de constructores aplicando:
+El objetivo de `stg__constructors` es preparar la información de constructores aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -105,10 +105,10 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__results`, mediante `ID_CONSTRUCTOR`;
-- `base__qualifying`, mediante `ID_CONSTRUCTOR`;
-- `base__constructor_results`, mediante `ID_CONSTRUCTOR`;
-- `base__constructors_standings`, mediante `ID_CONSTRUCTOR`.
+- `stg__results`, mediante `ID_CONSTRUCTOR`;
+- `stg__qualifying`, mediante `ID_CONSTRUCTOR`;
+- `stg__constructor_results`, mediante `ID_CONSTRUCTOR`;
+- `stg__constructors_standings`, mediante `ID_CONSTRUCTOR`.
 
 ## Tests recomendados
 

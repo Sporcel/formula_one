@@ -1,6 +1,6 @@
-{% docs base__pitstops %}
+{% docs stg__pitstops %}
 
-# `base__pitstops`
+# `stg__pitstops`
 
 Modelo Silver Base que estandariza la información de paradas en boxes procedente de Bronze.
 
@@ -8,7 +8,7 @@ Este modelo parte de la tabla origen `source('kaggle_f1', 'pitstops')` y genera 
 
 ## Objetivo
 
-El objetivo de `base__pitstops` es preparar los datos de paradas en boxes aplicando:
+El objetivo de `stg__pitstops` es preparar los datos de paradas en boxes aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -66,7 +66,7 @@ También conserva:
 
 | Columna | Descripción |
 |---|---|
-| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `stg__races`. |
 | `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
 | `STOP` | Número de parada del piloto dentro de la carrera. |
 | `LAP` | Vuelta en la que se realiza la parada. |
@@ -118,7 +118,7 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
+- `stg__races`, mediante `id_race`;
 - `base__drivers`, mediante `ID_DRIVER`.
 
 ## Tests recomendados
@@ -129,7 +129,7 @@ Se recomienda validar:
 - `ID_DRIVER` no nulo;
 - `STOP` no nulo;
 - `LAP` no nulo;
-- relación de `id_race` con `base__races`;
+- relación de `id_race` con `stg__races`;
 - relación de `ID_DRIVER` con `base__drivers`;
 - ausencia de duplicados por `id_race + ID_DRIVER + STOP`.
 

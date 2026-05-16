@@ -1,5 +1,5 @@
 SELECT *
-FROM {{ ref('base__races') }}
+FROM {{ ref('stg__races') }}
 WHERE TIME IS NULL
    OR TRIM(TIME) IN (
       '',

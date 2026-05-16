@@ -32,8 +32,8 @@ models:
         +schema: base
         +materialized: view
 
-      kaggle_f1:
-        +schema: kaggle_f1
+      formula1:
+        +schema: formula1
         +materialized: view
 
       core:

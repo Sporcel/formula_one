@@ -1,6 +1,6 @@
-{% docs base__lap_times %}
+{% docs stg__lap_times %}
 
-# `base__lap_times`
+# `stg__lap_times`
 
 Modelo Silver Base que estandariza la información de tiempos por vuelta procedente de Bronze.
 
@@ -8,7 +8,7 @@ Este modelo parte de la tabla origen `source('kaggle_f1', 'laptimes')` y genera 
 
 ## Objetivo
 
-El objetivo de `base__lap_times` es preparar los tiempos por vuelta aplicando:
+El objetivo de `stg__lap_times` es preparar los tiempos por vuelta aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -65,7 +65,7 @@ También conserva:
 
 | Columna | Descripción |
 |---|---|
-| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `stg__races`. |
 | `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
 | `LAP` | Número de vuelta dentro de la carrera. |
 | `POSITION` | Posición del piloto al finalizar esa vuelta. |
@@ -117,7 +117,7 @@ Este modelo se utiliza como base para:
 
 Se relaciona principalmente con:
 
-- `base__races`, mediante `id_race`;
+- `stg__races`, mediante `id_race`;
 - `base__drivers`, mediante `ID_DRIVER`.
 
 ## Tests recomendados
@@ -128,7 +128,7 @@ Se recomienda validar:
 - `ID_DRIVER` no nulo;
 - `LAP` no nulo;
 - `MILLISECONDS` no nulo cuando exista tiempo de vuelta;
-- relación de `id_race` con `base__races`;
+- relación de `id_race` con `stg__races`;
 - relación de `ID_DRIVER` con `base__drivers`;
 - ausencia de duplicados por `id_race + ID_DRIVER + LAP`.
 

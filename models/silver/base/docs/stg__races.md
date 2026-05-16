@@ -1,6 +1,6 @@
-{% docs base__races %}
+{% docs stg__races %}
 
-# `base__races`
+# `stg__races`
 
 Modelo Silver Base que limpia y estandariza la información de carreras procedente de Bronze.
 
@@ -14,7 +14,7 @@ y genera una vista limpia con el calendario de Grandes Premios, temporadas, rond
 
 ## Objetivo
 
-El objetivo de `base__races` es preparar la tabla base de carreras aplicando:
+El objetivo de `stg__races` es preparar la tabla base de carreras aplicando:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la tabla;
@@ -143,10 +143,10 @@ Este modelo se utiliza como base para:
 Se relaciona principalmente con:
 
 - `base__circuits`, mediante `ID_CIRCUIT`;
-- `base__results`, mediante `ID_RACE`;
-- `base__qualifying`, mediante `ID_RACE`;
-- `base__lap_times`, mediante `ID_RACE`;
-- `base__pitstops`, mediante `ID_RACE`.
+- `stg__results`, mediante `ID_RACE`;
+- `stg__qualifying`, mediante `ID_RACE`;
+- `stg__lap_times`, mediante `ID_RACE`;
+- `stg__pitstops`, mediante `ID_RACE`.
 
 ## Tests recomendados
 

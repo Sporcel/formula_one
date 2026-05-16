@@ -3,14 +3,14 @@
 WITH results AS (
 
     SELECT *
-    FROM {{ ref('base__results') }}
+    FROM {{ ref('stg__results') }}
 
 ),
 
 races AS (
 
     SELECT *
-    FROM {{ ref('base__races') }}
+    FROM {{ ref('stg__races') }}
 
 ),
 
