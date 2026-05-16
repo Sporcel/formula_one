@@ -26,7 +26,7 @@ models:
   proyecto_civica:
 
     silver:
-      +database: DEV_SILVER_DB
+      +database: "{{ env_var('DBT_ENVIRONMENTS') }}_SILVER_DB"
 
       base:
         +schema: base
@@ -41,7 +41,7 @@ models:
         +materialized: table
 
     gold:
-      +database: DEV_GOLD_DB
+      +database: "{{ env_var('DBT_ENVIRONMENTS') }}_GOLD_DB"
       +materialized: table
 
       core:
@@ -54,7 +54,7 @@ models:
 
 seeds:
   proyecto_civica:
-    +database: DEV_BRONZE_DB
+    +database: "{{ env_var('DBT_ENVIRONMENTS') }}_BRONZE_DB"
     +schema: seeds
     +quote_columns: false
 
