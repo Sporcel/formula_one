@@ -3,6 +3,12 @@ version: 2
 models:
   - name: stg__constructor_results
     description: '{{ doc("stg__constructor_results") }}'
+    tests:
+      - constructor_points_match_results:
+          arguments:
+            results_model: ref('stg__results')
+            races_model: ref('stg__races')
+            min_year: 2018
     columns:
       - name: ID_CONSTRUCTOR_RESULTS
         description: Identificador único del resultado del constructor.
