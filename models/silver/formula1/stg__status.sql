@@ -17,9 +17,8 @@ distinct_status AS (
 final AS (
 
     SELECT
-        MD5(UPPER(TRIM(STATUS))) AS ID_STATUS,
-        STATUS,
-        CURRENT_TIMESTAMP() AS LOAD_TIMESTAMP
+        {{ dbt_utils.generate_surrogate_key(['STATUS']) }} as ID_STATUS,
+        STATUS
 
     FROM distinct_status
 

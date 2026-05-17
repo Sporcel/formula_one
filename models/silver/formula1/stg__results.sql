@@ -21,8 +21,7 @@ final AS (
         r.ID_CONSTRUCTOR,
 
         s.ID_STATUS,
-        r.STATUS,
-
+        
         r.NUMBER,
         r.GRID,
         r.POSITION,

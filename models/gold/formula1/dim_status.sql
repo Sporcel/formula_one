@@ -9,8 +9,7 @@ final AS (
 
     SELECT
         ID_STATUS,
-        STATUS,
-        LOAD_TIMESTAMP
+        STATUS
 
     FROM status
 
