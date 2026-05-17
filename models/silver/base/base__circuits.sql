@@ -16,46 +16,11 @@ renamed AS (
         LAT AS latitude,
         LNG AS longitude,
         ALT AS altitude,
+        URL,
         LOAD_TIMESTAMP
-        
+
     FROM source
-
-),
-
-altitude_seed AS (
-
-    SELECT
-        CIRCUITID AS id_circuit,
-        ALT AS seed_altitude
-    FROM {{ ref('circuits_altitude') }}
-
-),
-
-cleaned AS (
-
-    SELECT
-        r.id_circuit,
-        r.ref_circuit,
-
-        {{ clean_text('r.name') }} AS name,
-        {{ clean_text('r.location') }} AS location,
-        {{ clean_text('r.country') }} AS country,
-
-        r.latitude,
-        r.longitude,
-
-        COALESCE(
-            r.altitude,
-            a.seed_altitude
-        ) AS altitude,
-
-        r.load_timestamp
-
-    FROM renamed r
-
-    LEFT JOIN altitude_seed a
-        ON r.id_circuit = a.id_circuit
 
 )
 
-SELECT * FROM cleaned
+SELECT * FROM renamed

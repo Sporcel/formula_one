@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 WITH results AS (
 
     SELECT *
@@ -17,7 +15,7 @@ races AS (
 drivers AS (
 
     SELECT *
-    FROM {{ ref('base__drivers') }}
+    FROM {{ ref('stg__drivers') }}
 
 ),
 
@@ -25,7 +23,7 @@ final AS (
 
     SELECT
         r.ID_RESULT,
-        r.ID_RACE,
+        r.id_race,
         r.ID_DRIVER,
 
         d.FORENAME || ' ' || d.SURNAME AS DRIVER_FULL_NAME,
@@ -34,7 +32,7 @@ final AS (
         r.ID_STATUS,
 
         TRY_TO_DATE(ra.DATE) AS DATE_DAY,
-        ra.ID_CIRCUIT,
+        ra.id_circuit,
 
         r.GRID,
         TRY_TO_NUMBER(r.POSITION_ORDER) AS POSITION_ORDER,
@@ -68,7 +66,7 @@ final AS (
     FROM results r
 
     LEFT JOIN races ra
-        ON r.ID_RACE = ra.ID_RACE
+        ON r.id_race = ra.id_race
 
     LEFT JOIN drivers d
         ON r.ID_DRIVER = d.ID_DRIVER

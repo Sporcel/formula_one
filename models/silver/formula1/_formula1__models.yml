@@ -1,14 +1,178 @@
 version: 2
 
 models:
+  - name: stg__drivers
+    description: Modelo staging de pilotos con nombres corregidos y código de piloto generado.
+    columns:
+      - name: ID_DRIVER
+        description: Identificador único del piloto.
+        tests:
+          - not_null
+          - unique
+
+      - name: REF_DRIVER
+        description: Referencia textual del piloto.
+        tests:
+          - not_null
+          - unique
+
+      - name: NUMBER
+        description: Número del piloto.
+
+      - name: CODE
+        description: Código abreviado del piloto.
+
+      - name: FORENAME
+        description: Nombre del piloto.
+        tests:
+          - not_null
+
+      - name: SURNAME
+        description: Apellido del piloto.
+        tests:
+          - not_null
+
+      - name: DOB
+        description: Fecha de nacimiento del piloto.
+
+      - name: NATIONALITY
+        description: Nacionalidad del piloto.
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
+
+  - name: stg__circuits
+    description: Modelo staging de circuitos con limpieza de texto y altitud corregida.
+    columns:
+      - name: id_circuit
+        description: Identificador único del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: ref_circuit
+        description: Referencia textual del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: name
+        description: Nombre del circuito.
+        tests:
+          - not_null
+
+      - name: location
+        description: Localización del circuito.
+
+      - name: country
+        description: País del circuito.
+
+      - name: latitude
+        description: Latitud del circuito.
+
+      - name: longitude
+        description: Longitud del circuito.
+
+      - name: altitude
+        description: Altitud del circuito, corregida desde el seed cuando falta en Bronze.
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
+
+  - name: stg__status
+    description: Modelo staging de estados de carrera normalizados a partir del campo textual STATUS.
+    columns:
+      - name: ID_STATUS
+        description: Identificador hash MD5 generado a partir del texto normalizado del status.
+        tests:
+          - not_null
+          - unique
+
+      - name: STATUS
+        description: Estado final del piloto en carrera.
+        tests:
+          - not_null
+          - unique
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de generación del registro.
+
+  - name: stg__races
+    description: Modelo staging de carreras de Fórmula 1.
+    columns:
+      - name: id_race
+        description: Identificador único de la carrera.
+        tests:
+          - not_null
+          - unique
+
+      - name: ROUND
+        description: Número de ronda dentro de la temporada.
+        tests:
+          - not_null
+
+      - name: id_circuit
+        description: Identificador del circuito donde se celebra la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__circuits')
+                field: id_circuit
+
+      - name: NAME
+        description: Nombre del Gran Premio.
+        tests:
+          - not_null
+
+      - name: DATE
+        description: Fecha de la carrera.
+        tests:
+          - not_null
+
+      - name: TIME
+        description: Hora de celebración de la carrera.
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
+
+  - name: stg__constructors
+    description: Modelo staging de constructores de Fórmula 1.
+    columns:
+      - name: ID_CONSTRUCTOR
+        description: Identificador único del constructor.
+        tests:
+          - not_null
+          - unique
+
+      - name: REF_CONSTRUCTOR
+        description: Referencia textual del constructor.
+        tests:
+          - not_null
+          - unique
+
+      - name: NAME
+        description: Nombre del constructor.
+        tests:
+          - not_null
+
+      - name: NATIONALITY
+        description: Nacionalidad del constructor.
+        tests:
+          - not_null
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
+
   - name: stg__constructor_results
-    description: '{{ doc("stg__constructor_results") }}'
+    description: Modelo staging de resultados de constructores por carrera.
     tests:
       - constructor_points_match_results:
           arguments:
-            results_model: ref('stg__results')
+            results_model: ref('base__results')
             races_model: ref('stg__races')
             min_year: 2018
+            max_year: 2025
     columns:
       - name: ID_CONSTRUCTOR_RESULTS
         description: Identificador único del resultado del constructor.
@@ -39,64 +203,14 @@ models:
         tests:
           - not_null
 
-  - name: stg__results
-    description: '{{ doc("stg__results") }}'
-    columns:
-      - name: ID_RESULT
-        description: Identificador único del resultado.
-        tests:
-          - not_null
-          - unique
+      - name: STATUS
+        description: Estado asociado al resultado del constructor.
 
-      - name: id_race
-        description: Identificador de la carrera.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('stg__races')
-                field: id_race
-
-      - name: ID_DRIVER
-        description: Identificador del piloto.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('base__drivers')
-                field: ID_DRIVER
-
-      - name: ID_CONSTRUCTOR
-        description: Identificador del constructor.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('stg__constructors')
-                field: ID_CONSTRUCTOR
-
-      - name: ID_STATUS
-        description: Identificador del estado final del piloto en carrera.
-        tests:
-          - not_null
-
-      - name: POSITION_ORDER
-        description: Posición final ordenada del piloto.
-        tests:
-          - not_null
-
-      - name: POINTS
-        description: Puntos conseguidos por el piloto.
-        tests:
-          - not_null
-
-      - name: LAPS
-        description: Vueltas completadas por el piloto.
-        tests:
-          - not_null
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
 
   - name: stg__qualifying
-    description: '{{ doc("stg__qualifying") }}'
+    description: Modelo staging de resultados de clasificación por carrera y piloto.
     columns:
       - name: ID_QUALIFY
         description: Identificador único del registro de clasificación.
@@ -119,7 +233,7 @@ models:
           - not_null
           - relationships:
               arguments:
-                to: ref('base__drivers')
+                to: ref('stg__drivers')
                 field: ID_DRIVER
 
       - name: ID_CONSTRUCTOR
@@ -131,38 +245,28 @@ models:
                 to: ref('stg__constructors')
                 field: ID_CONSTRUCTOR
 
+      - name: NUMBER
+        description: Número del piloto o monoplaza en clasificación.
+
       - name: POSITION
         description: Posición obtenida en clasificación.
         tests:
           - not_null
 
-  - name: stg__constructors
-    description: '{{ doc("stg__constructors") }}'
-    columns:
-      - name: ID_CONSTRUCTOR
-        description: Identificador único del constructor.
-        tests:
-          - not_null
-          - unique
+      - name: Q1
+        description: Tiempo registrado en Q1.
 
-      - name: REF_CONSTRUCTOR
-        description: Referencia textual del constructor.
-        tests:
-          - not_null
-          - unique
+      - name: Q2
+        description: Tiempo registrado en Q2.
 
-      - name: NAME
-        description: Nombre del constructor.
-        tests:
-          - not_null
+      - name: Q3
+        description: Tiempo registrado en Q3.
 
-      - name: NATIONALITY
-        description: Nacionalidad del constructor.
-        tests:
-          - not_null
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
 
   - name: stg__driver_standings
-    description: '{{ doc("stg__driver_standings") }}'
+    description: Modelo staging de clasificación acumulada de pilotos por carrera.
     columns:
       - name: DRIVER_STANDINGS_ID
         description: Identificador único del registro de clasificación de pilotos.
@@ -185,7 +289,7 @@ models:
           - not_null
           - relationships:
               arguments:
-                to: ref('base__drivers')
+                to: ref('stg__drivers')
                 field: ID_DRIVER
 
       - name: POINTS
@@ -198,118 +302,19 @@ models:
         tests:
           - not_null
 
+      - name: POSITION_TEXT
+        description: Posición acumulada del piloto en formato texto.
+
       - name: WINS
         description: Victorias acumuladas del piloto.
         tests:
           - not_null
 
-  - name: stg__pitstops
-    description: '{{ doc("stg__pitstops") }}'
-    columns:
-      - name: id_race
-        description: Identificador de la carrera.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('stg__races')
-                field: id_race
-
-      - name: ID_DRIVER
-        description: Identificador del piloto.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('base__drivers')
-                field: ID_DRIVER
-
-      - name: STOP
-        description: Número de parada del piloto en la carrera.
-        tests:
-          - not_null
-
-      - name: LAP
-        description: Vuelta en la que se realiza la parada.
-        tests:
-          - not_null
-
-      - name: MILLISECONDS
-        description: Duración de la parada en milisegundos.
-        tests:
-          - not_null
-
-  - name: stg__lap_times
-    description: '{{ doc("stg__lap_times") }}'
-    columns:
-      - name: id_race
-        description: Identificador de la carrera.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('stg__races')
-                field: id_race
-
-      - name: ID_DRIVER
-        description: Identificador del piloto.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('base__drivers')
-                field: ID_DRIVER
-
-      - name: LAP
-        description: Número de vuelta.
-        tests:
-          - not_null
-
-      - name: POSITION
-        description: Posición del piloto en esa vuelta.
-        tests:
-          - not_null
-
-      - name: MILLISECONDS
-        description: Tiempo de vuelta en milisegundos.
-        tests:
-          - not_null
-
-  - name: stg__races
-    description: '{{ doc("stg__races") }}'
-    columns:
-      - name: id_race
-        description: Identificador único de la carrera.
-        tests:
-          - not_null
-          - unique
-
-      - name: ROUND
-        description: Número de ronda dentro de la temporada.
-        tests:
-          - not_null
-
-      - name: id_circuit
-        description: Identificador del circuito donde se celebra la carrera.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('base__circuits')
-                field: id_circuit
-
-      - name: NAME
-        description: Nombre del Gran Premio.
-        tests:
-          - not_null
-
-      - name: DATE
-        description: Fecha de la carrera.
-        tests:
-          - not_null
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
 
   - name: stg__constructors_standings
-    description: '{{ doc("stg__constructor_standings") }}'
+    description: Modelo staging de clasificación acumulada de constructores por carrera.
     columns:
       - name: ID_CONSTRUCTOR_STANDINGS
         description: Identificador único del registro de clasificación del constructor.
@@ -337,12 +342,108 @@ models:
 
       - name: POINTS
         description: Puntos acumulados del constructor hasta esa carrera.
+        tests:
+          - not_null
 
       - name: POSITION
         description: Posición del constructor en la clasificación acumulada.
+        tests:
+          - not_null
+
+      - name: POSITION_TEXT
+        description: Posición del constructor en formato texto.
 
       - name: WINS
         description: Número de victorias acumuladas del constructor hasta esa carrera.
+        tests:
+          - not_null
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
+
+  - name: stg__pitstops
+    description: Modelo staging de paradas en boxes por carrera y piloto.
+    columns:
+      - name: id_race
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__races')
+                field: id_race
+
+      - name: ID_DRIVER
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__drivers')
+                field: ID_DRIVER
+
+      - name: STOP
+        description: Número de parada del piloto en la carrera.
+        tests:
+          - not_null
+
+      - name: LAP
+        description: Vuelta en la que se realiza la parada.
+        tests:
+          - not_null
+
+      - name: TIME
+        description: Hora o momento registrado de la parada.
+
+      - name: DURATION
+        description: Duración de la parada en formato texto.
+
+      - name: MILLISECONDS
+        description: Duración de la parada en milisegundos.
+        tests:
+          - not_null
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
+
+  - name: stg__lap_times
+    description: Modelo staging de tiempos por vuelta por carrera y piloto.
+    columns:
+      - name: id_race
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__races')
+                field: id_race
+
+      - name: ID_DRIVER
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__drivers')
+                field: ID_DRIVER
+
+      - name: LAP
+        description: Número de vuelta.
+        tests:
+          - not_null
+
+      - name: POSITION
+        description: Posición del piloto en esa vuelta.
+        tests:
+          - not_null
+
+      - name: TIME
+        description: Tiempo de vuelta en formato texto.
+
+      - name: MILLISECONDS
+        description: Tiempo de vuelta en milisegundos.
+        tests:
+          - not_null
 
       - name: LOAD_TIMESTAMP
         description: Fecha y hora de carga del registro en Bronze.

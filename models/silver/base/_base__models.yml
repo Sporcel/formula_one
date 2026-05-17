@@ -1,6 +1,36 @@
 version: 2
 
 models:
+  - name: base__altitude
+    description: Modelo base que expone las altitudes corregidas de circuitos desde el seed circuits_altitude.
+    columns:
+      - name: id_circuit
+        description: Identificador único del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: altitude
+        description: Altitud corregida del circuito.
+
+  - name: base__driver_name_corrections
+    description: Modelo base que expone las correcciones manuales de nombres de pilotos desde el seed driver_name_corrections.
+    columns:
+      - name: ID_DRIVER
+        description: Identificador del piloto al que se aplica la corrección.
+        tests:
+          - not_null
+          - unique
+
+      - name: corrected_forename
+        description: Nombre corregido del piloto.
+        tests:
+          - not_null
+
+      - name: corrected_surname
+        description: Apellido corregido del piloto.
+        tests:
+          - not_null
 
   - name: base__circuits
     description: '{{ doc("base__circuits") }}'
@@ -22,10 +52,30 @@ models:
         tests:
           - not_null
 
+      - name: LOCATION
+        description: Localización del circuito.
+        tests:
+          - not_null
+
       - name: COUNTRY
         description: País del circuito.
         tests:
           - not_null
+
+      - name: latitude
+        description: Latitud del circuito.
+
+      - name: longitude
+        description: Longitud del circuito.
+
+      - name: altitude
+        description: Altitud original del circuito procedente de Bronze.
+
+      - name: URL
+        description: URL de referencia del circuito.
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
 
   - name: base__drivers
     description: '{{ doc("base__drivers") }}'
@@ -42,10 +92,11 @@ models:
           - not_null
           - unique
 
+      - name: NUMBER
+        description: Número del piloto.
+
       - name: CODE
-        description: Código de tres letras generado a partir del apellido del piloto.
-        tests:
-          - not_null
+        description: Código del piloto procedente de Bronze.
 
       - name: FORENAME
         description: Nombre del piloto.
@@ -65,8 +116,89 @@ models:
         tests:
           - not_null
 
-  
+      - name: URL
+        description: URL de referencia del piloto.
 
-  
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.
 
-  
+  - name: base__results
+    description: '{{ doc("base__results") }}'
+    columns:
+      - name: ID_RESULT
+        description: Identificador único del resultado.
+        tests:
+          - not_null
+          - unique
+
+      - name: id_race
+        description: Identificador de la carrera.
+        tests:
+          - not_null
+
+      - name: ID_DRIVER
+        description: Identificador del piloto.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('base__drivers')
+                field: ID_DRIVER
+
+      - name: ID_CONSTRUCTOR
+        description: Identificador del constructor.
+        tests:
+          - not_null
+
+      - name: NUMBER
+        description: Número del piloto o monoplaza en la carrera.
+
+      - name: GRID
+        description: Posición de salida del piloto en parrilla.
+
+      - name: POSITION
+        description: Posición final registrada en la fuente original.
+
+      - name: POSITION_TEXT
+        description: Posición final en formato texto.
+
+      - name: POSITION_ORDER
+        description: Posición final ordenada del piloto.
+        tests:
+          - not_null
+
+      - name: POINTS
+        description: Puntos conseguidos por el piloto.
+        tests:
+          - not_null
+
+      - name: LAPS
+        description: Vueltas completadas por el piloto.
+        tests:
+          - not_null
+
+      - name: TIME
+        description: Tiempo total de carrera del piloto en formato texto.
+
+      - name: MILLISECONDS
+        description: Tiempo total de carrera del piloto en milisegundos.
+
+      - name: FASTEST_LAP
+        description: Número de vuelta en la que el piloto marcó su vuelta rápida.
+
+      - name: RANK
+        description: Ranking de la vuelta rápida del piloto dentro de la carrera.
+
+      - name: FASTEST_LAP_TIME
+        description: Tiempo de la vuelta rápida del piloto.
+
+      - name: FASTEST_LAP_SPEED
+        description: Velocidad media de la vuelta rápida del piloto.
+
+      - name: STATUS
+        description: Estado final del piloto en carrera en formato texto, procedente de Bronze.
+        tests:
+          - not_null
+
+      - name: LOAD_TIMESTAMP
+        description: Fecha y hora de carga del registro en Bronze.

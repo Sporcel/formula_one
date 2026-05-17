@@ -1,6 +1,6 @@
-{% docs stg__results %}
+{% docs base__results %}
 
-# `stg__results`
+# `base__results`
 
 Modelo Silver Base que estandariza la información de resultados de carrera procedente de Bronze.
 
@@ -14,7 +14,7 @@ y genera una vista limpia con los resultados de cada piloto en cada Gran Premio.
 
 ## Objetivo
 
-El objetivo de `stg__results` es preparar los resultados de carrera para análisis posteriores, aplicando principalmente:
+El objetivo de `base__results` es preparar los resultados de carrera para análisis posteriores, aplicando principalmente:
 
 - renombrado de columnas al estándar del proyecto;
 - conservación del grano original de la fuente;
@@ -96,7 +96,7 @@ id_race + ID_DRIVER
 | Columna | Descripción |
 |---|---|
 | `ID_RESULT` | Identificador único del resultado. Procede de `RESULTID`. |
-| `id_race` | Identificador de la carrera. Permite relacionar con `stg__races`. |
+| `id_race` | Identificador de la carrera. Permite relacionar con `base__races`. |
 | `ID_DRIVER` | Identificador del piloto. Permite relacionar con `base__drivers`. |
 | `ID_CONSTRUCTOR` | Identificador del constructor o escudería. Permite relacionar con `stg__constructors`. |
 | `NUMBER` | Número del coche/piloto en la carrera. |

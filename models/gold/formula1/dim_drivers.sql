@@ -1,9 +1,7 @@
-{{ config(materialized='table') }}
-
 WITH drivers AS (
 
     SELECT *
-    FROM {{ ref('base__drivers') }}
+    FROM {{ ref('stg__drivers') }}
 
 ),
 

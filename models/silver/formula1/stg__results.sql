@@ -1,36 +1,48 @@
-WITH source AS (
+WITH results AS (
 
     SELECT *
-
-    FROM {{ source('kaggle_f1', 'results') }}
+    FROM {{ ref('base__results') }}
 
 ),
 
-renamed AS (
+status AS (
+
+    SELECT *
+    FROM {{ ref('stg__status') }}
+
+),
+
+final AS (
 
     SELECT
-        RESULTID AS ID_RESULT,
-        RACEID AS id_race,
-        DRIVERID AS ID_DRIVER,
-        CONSTRUCTORID AS ID_CONSTRUCTOR,
-        NUMBER,
-        GRID,
-        POSITION,
-        POSITIONTEXT AS POSITION_TEXT,
-        POSITIONORDER AS POSITION_ORDER,
-        POINTS,
-        LAPS,
-        TIME,
-        MILLISECONDS,
-        FASTESTLAP AS FASTEST_LAP,
-        RANK,
-        FASTESTLAPTIME AS FASTEST_LAP_TIME,
-        FASTESTLAPSPEED AS FASTEST_LAP_SPEED,
-        STATUSID AS ID_STATUS,
-        LOAD_TIMESTAMP
+        r.ID_RESULT,
+        r.id_race,
+        r.ID_DRIVER,
+        r.ID_CONSTRUCTOR,
 
-    FROM source
+        s.ID_STATUS,
+        r.STATUS,
+
+        r.NUMBER,
+        r.GRID,
+        r.POSITION,
+        r.POSITION_TEXT,
+        r.POSITION_ORDER,
+        r.POINTS,
+        r.LAPS,
+        r.TIME,
+        r.MILLISECONDS,
+        r.FASTEST_LAP,
+        r.RANK,
+        r.FASTEST_LAP_TIME,
+        r.FASTEST_LAP_SPEED,
+        r.LOAD_TIMESTAMP
+
+    FROM results r
+
+    LEFT JOIN status s
+        ON UPPER(TRIM(r.STATUS)) = UPPER(TRIM(s.STATUS))
 
 )
 
-SELECT * FROM renamed
+SELECT * FROM final

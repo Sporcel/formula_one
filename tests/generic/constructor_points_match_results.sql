@@ -12,7 +12,7 @@ WITH constructor_results AS (
         cr.ID_CONSTRUCTOR_RESULTS,
         cr.id_race,
         cr.ID_CONSTRUCTOR,
-        cr.POINTS AS CONSTRUCTOR_POINTS,
+        CAST(cr.POINTS AS FLOAT) AS CONSTRUCTOR_POINTS,
         YEAR(TRY_TO_DATE(ra.DATE)) AS RACE_YEAR
 
     FROM {{ model }} cr
@@ -31,7 +31,7 @@ driver_results_base AS (
         r.ID_CONSTRUCTOR,
         YEAR(TRY_TO_DATE(ra.DATE)) AS RACE_YEAR,
         r.ID_DRIVER,
-        r.POINTS AS DRIVER_POINTS
+        CAST(r.POINTS AS FLOAT) AS DRIVER_POINTS
 
     FROM {{ results_model }} r
 
