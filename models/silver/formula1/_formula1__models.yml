@@ -308,7 +308,7 @@ models:
         tests:
           - not_null
 
-  - name: stg__constructor_standings
+  - name: stg__constructors_standings
     description: '{{ doc("stg__constructor_standings") }}'
     columns:
       - name: ID_CONSTRUCTOR_STANDINGS
