@@ -16,36 +16,26 @@ final AS (
 
     SELECT
         q.ID_QUALIFY,
-        q.id_race,
+        q.id_race AS ID_RACE,
         q.ID_DRIVER,
         q.ID_CONSTRUCTOR,
 
-        TRY_TO_DATE(r.DATE) AS DATE_DAY,
-        r.id_circuit,
+        ra.id_circuit AS ID_CIRCUIT,
+        ra.DATE AS DATE_DAY,
 
-        q.POSITION,
+        q.NUMBER AS NUM_DRIVER_NUMBER,
+        q.POSITION AS NUM_POSITION,
 
-        q.Q1,
-        q.Q2,
-        q.Q3,
-
-        /* Tiempos en milisegundos */
-        {{ time_to_milliseconds('q.Q1') }} AS Q1_MILLISECONDS,
-        {{ time_to_milliseconds('q.Q2') }} AS Q2_MILLISECONDS,
-        {{ time_to_milliseconds('q.Q3') }} AS Q3_MILLISECONDS,
-
-        LEAST(
-            COALESCE({{ time_to_milliseconds('q.Q1') }}, 999999999),
-            COALESCE({{ time_to_milliseconds('q.Q2') }}, 999999999),
-            COALESCE({{ time_to_milliseconds('q.Q3') }}, 999999999)
-        ) AS BEST_QUALIFYING_MILLISECONDS,
+        q.Q1 AS NUM_Q1,
+        q.Q2 AS NUM_Q2,
+        q.Q3 AS NUM_Q3,
 
         q.LOAD_TIMESTAMP
 
     FROM qualifying q
 
-    LEFT JOIN races r
-        ON q.id_race = r.id_race
+    LEFT JOIN races ra
+        ON q.id_race = ra.id_race
 
 )
 

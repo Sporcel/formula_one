@@ -21,16 +21,10 @@ final AS (
         TRY_TO_DATE(r.DATE) AS DATE_DAY,
         r.id_circuit,
 
-        lt.LAP,
-        lt.POSITION,
+        lt.LAP AS NUM_LAP,
+        lt.POSITION AS NUM_POSITION,
         lt.TIME,
-        lt.MILLISECONDS,
-
-        CASE
-            WHEN lt.MILLISECONDS = MIN(lt.MILLISECONDS) OVER (PARTITION BY lt.id_race)
-                THEN TRUE
-            ELSE FALSE
-        END AS IS_FASTEST_LAP_IN_RACE,
+        lt.MILLISECONDS AS NUM_MILLISECONDS,
 
         lt.LOAD_TIMESTAMP
 

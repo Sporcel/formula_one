@@ -12,64 +12,40 @@ races AS (
 
 ),
 
-drivers AS (
-
-    SELECT *
-    FROM {{ ref('stg__drivers') }}
-
-),
-
 final AS (
 
     SELECT
         r.ID_RESULT,
-        r.id_race,
+        r.id_race AS ID_RACE,
         r.ID_DRIVER,
-
-        d.FORENAME || ' ' || d.SURNAME AS DRIVER_FULL_NAME,
-
         r.ID_CONSTRUCTOR,
         r.ID_STATUS,
 
-        TRY_TO_DATE(ra.DATE) AS DATE_DAY,
-        ra.id_circuit,
+        ra.id_circuit AS ID_CIRCUIT,
+        ra.DATE AS DATE_DAY,
 
-        r.GRID,
-        TRY_TO_NUMBER(r.POSITION_ORDER) AS POSITION_ORDER,
+        r.NUMBER AS NUM_DRIVER_NUMBER,
+        r.GRID AS NUM_GRID,
+        r.POSITION AS NUM_POSITION,
+        r.POSITION_ORDER AS NUM_POSITION_ORDER,
+        r.POINTS AS NUM_POINTS,
+        r.LAPS AS NUM_LAPS,
+        r.MILLISECONDS AS NUM_MILLISECONDS,
 
-        r.POINTS,
-        r.LAPS,
-        r.MILLISECONDS,
+        r.FASTEST_LAP AS NUM_FASTEST_LAP,
+        r.RANK AS NUM_RANK,
+        r.FASTEST_LAP_SPEED AS NUM_FASTEST_LAP_SPEED,
 
-        r.FASTEST_LAP,
-        r.RANK,
-        r.FASTEST_LAP_TIME,
-        r.FASTEST_LAP_SPEED,
-
-        CASE
-            WHEN TRY_TO_NUMBER(r.POSITION_ORDER) = 1 THEN TRUE
-            ELSE FALSE
-        END AS IS_WINNER,
-
-        CASE
-            WHEN TRY_TO_NUMBER(r.POSITION_ORDER) <= 3 THEN TRUE
-            ELSE FALSE
-        END AS IS_PODIUM,
-
-        CASE
-            WHEN r.POINTS > 0 THEN TRUE
-            ELSE FALSE
-        END AS IS_POINTS_FINISH,
-
+        r.POSITION_TEXT AS POSITION_TEXT,
+        r.TIME AS NAME_TIME,
+        r.FASTEST_LAP_TIME AS NAME_FASTEST_LAP_TIME,
+    
         r.LOAD_TIMESTAMP
 
     FROM results r
 
     LEFT JOIN races ra
         ON r.id_race = ra.id_race
-
-    LEFT JOIN drivers d
-        ON r.ID_DRIVER = d.ID_DRIVER
 
     WHERE r.POSITION_ORDER IS NOT NULL
 
