@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 WITH qualifying AS (
 
     SELECT *

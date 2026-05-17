@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 WITH lap_times AS (
 
     SELECT *

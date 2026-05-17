@@ -1,4 +1,3 @@
-
 WITH circuits AS (
 
     SELECT *
