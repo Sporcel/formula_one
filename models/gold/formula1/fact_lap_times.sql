@@ -1,3 +1,8 @@
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
+
 WITH lap_times AS (
 
     SELECT *
@@ -38,3 +43,7 @@ final AS (
 )
 
 SELECT * FROM final
+
+{% if is_incremental() %}
+    WHERE LOAD_TIMESTAMP > (SELECT MAX(LOAD_TIMESTAMP) FROM {{ this }})
+{% endif %}

@@ -17,7 +17,7 @@ final AS (
 
         NUMBER,
         CODE,
-        DOB,
+        TRY_TO_DATE(DOB) AS DOB,
         NATIONALITY,
         COUNTRY_OF_RESIDENCE,
         LOAD_TIMESTAMP

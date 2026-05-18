@@ -11,7 +11,7 @@ final AS (
         id_race,
         id_circuit,
         NAME AS RACE_NAME,
-        ROUND,
+        ROUND AS NUM_ROUND,
         TRY_TO_DATE(DATE) AS DATE_DAY,
         TIME,
         LOAD_TIMESTAMP
