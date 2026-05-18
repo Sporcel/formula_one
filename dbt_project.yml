@@ -36,10 +36,6 @@ models:
         +schema: formula1
         +materialized: view
 
-      core:
-        +schema: core
-        +materialized: table
-
     gold:
       +database: "{{ env_var('DBT_ENVIRONMENTS') }}_GOLD_DB"
       +materialized: table

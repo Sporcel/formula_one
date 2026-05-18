@@ -14,7 +14,7 @@ renamed AS (
         CODE,
         FORENAME,
         SURNAME,
-        DOB,
+        TRY_TO_DATE(DOB) AS DOB,
         NATIONALITY,
         URL,
         COUNTRY_OF_RESIDENCE,

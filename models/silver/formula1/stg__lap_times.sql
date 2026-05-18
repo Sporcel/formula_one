@@ -1,3 +1,8 @@
+{{ config(
+    materialized='incremental',
+    incremental_strategy='append'
+) }}
+
 WITH source AS (
 
     SELECT *
@@ -22,3 +27,7 @@ renamed AS (
 )
 
 SELECT * FROM renamed
+
+{% if is_incremental() %}
+    WHERE LOAD_TIMESTAMP > (SELECT MAX(LOAD_TIMESTAMP) FROM {{ this }})
+{% endif %}
