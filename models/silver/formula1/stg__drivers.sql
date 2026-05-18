@@ -29,7 +29,7 @@ cleaned AS (
             {{ clean_text('d.SURNAME') }}
         ) AS SURNAME,
 
-        d.DOB,
+        TRY_TO_DATE(d.DOB) AS DOB,
         d.NATIONALITY,
         d.COUNTRY_OF_RESIDENCE,
         d.LOAD_TIMESTAMP
@@ -52,7 +52,7 @@ final AS (
 
         FORENAME,
         SURNAME,
-        DOB,
+        TRY_TO_DATE(DOB) AS DOB,
         NATIONALITY,
         COUNTRY_OF_RESIDENCE,
         LOAD_TIMESTAMP
