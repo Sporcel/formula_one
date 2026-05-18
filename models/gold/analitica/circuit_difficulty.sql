@@ -19,7 +19,7 @@ races AS (
 results AS (
 
     SELECT *
-    FROM {{ ref('fact_results') }}
+    FROM {{ ref('fct_results') }}
 
 ),
 

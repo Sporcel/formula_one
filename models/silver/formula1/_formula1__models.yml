@@ -33,6 +33,7 @@ models:
         description: "{{ doc('silver_formula1__stg__drivers__load_timestamp') }}"
       - name: COUNTRY_OF_RESIDENCE
         description: "{{ doc('silver_formula1__stg__drivers__country_of_residence') }}"
+        
   - name: stg__circuits
     description: "{{ doc('silver_formula1__stg__circuits') }}"
     columns:
