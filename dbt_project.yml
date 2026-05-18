@@ -1,14 +1,9 @@
-# Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
-# name or the intended use of these models
 name: 'proyecto_civica'
 version: '1.0.0'
 config-version: 2
 
-# This setting configures which "profile" dbt uses for this project.
 profile: 'default'
 
-# These configurations specify where dbt should look for different types of files.
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
@@ -48,6 +43,10 @@ models:
         +schema: formula1
         +materialized: table
 
+      analitica:
+        +schema: powerbi
+        +materialized: table
+
 seeds:
   proyecto_civica:
     +database: "{{ env_var('DBT_ENVIRONMENTS') }}_BRONZE_DB"
@@ -65,7 +64,7 @@ seeds:
         forename: varchar
         surname: varchar
 
-snapshots: 
+snapshots:
   proyecto_civica:
     +database: "{{ env_var('DBT_ENVIRONMENTS') }}_SILVER_DB"
     +schema: snapshots

@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 WITH constructor_standings AS (
 
     SELECT *
