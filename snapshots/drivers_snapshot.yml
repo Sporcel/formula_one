@@ -1,0 +1,8 @@
+snapshots:
+  - name: drivers_snapshot
+    relation: source('kaggle_f1', 'drivers')
+    config:
+      schema: snapshots
+      unique_key: driverid
+      strategy: timestamp
+      updated_at: load_timestamp

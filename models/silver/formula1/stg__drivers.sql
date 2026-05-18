@@ -31,6 +31,7 @@ cleaned AS (
 
         d.DOB,
         d.NATIONALITY,
+        d.COUNTRY_OF_RESIDENCE,
         d.LOAD_TIMESTAMP
 
     FROM drivers d
@@ -53,6 +54,7 @@ final AS (
         SURNAME,
         DOB,
         NATIONALITY,
+        COUNTRY_OF_RESIDENCE,
         LOAD_TIMESTAMP
 
     FROM cleaned

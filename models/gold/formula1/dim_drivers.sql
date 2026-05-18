@@ -19,7 +19,7 @@ final AS (
         CODE,
         DOB,
         NATIONALITY,
-
+        COUNTRY_OF_RESIDENCE,
         LOAD_TIMESTAMP
 
     FROM drivers

@@ -118,6 +118,8 @@ sources:
             data_type: varchar
           - name: load_timestamp
             data_type: timestamp_ntz
+          - name: country_of_residence
+            data_type: varchar  
 
       - name: laptimes
         columns:

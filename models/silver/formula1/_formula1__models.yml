@@ -41,6 +41,9 @@ models:
       - name: LOAD_TIMESTAMP
         description: Fecha y hora de carga del registro en Bronze.
 
+      - name: COUNTRY_OF_RESIDENCE
+        description: Residencia del piloto.  
+
   - name: stg__circuits
     description: Modelo staging de circuitos con limpieza de texto y altitud corregida.
     columns:
@@ -93,10 +96,7 @@ models:
         tests:
           - not_null
           - unique
-
-      - name: LOAD_TIMESTAMP
-        description: Fecha y hora de generación del registro.
-
+      
   - name: stg__races
     description: Modelo staging de carreras de Fórmula 1.
     columns:

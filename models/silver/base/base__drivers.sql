@@ -1,7 +1,7 @@
 WITH source AS (
 
     SELECT *
-    FROM {{ source('kaggle_f1', 'drivers') }}
+    FROM {{ ref('drivers_snapshot') }}
 
 ),
 
@@ -17,9 +17,11 @@ renamed AS (
         DOB,
         NATIONALITY,
         URL,
+        COUNTRY_OF_RESIDENCE,
         LOAD_TIMESTAMP
 
-    FROM source
+    FROM source 
+    WHERE DBT_VALID_TO IS NULL
 
 )
 

@@ -122,6 +122,9 @@ models:
       - name: LOAD_TIMESTAMP
         description: Fecha y hora de carga del registro en Bronze.
 
+      - name: COUNTRY_OF_RESIDENCE
+        description: pais de residencia
+
   - name: base__results
     description: '{{ doc("base__results") }}'
     columns:

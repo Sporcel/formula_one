@@ -68,3 +68,8 @@ seeds:
         ID_DRIVER: number
         forename: varchar
         surname: varchar
+
+snapshots: 
+  proyecto_civica:
+    +database: "{{ env_var('DBT_ENVIRONMENTS') }}_SILVER_DB"
+    +schema: snapshots
