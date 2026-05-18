@@ -447,3 +447,89 @@ models:
 
       - name: LOAD_TIMESTAMP
         description: Fecha y hora de carga del registro en Bronze.
+
+  - name: stg__results
+    description: "Modelo Silver de resultados de carrera. Enriquece los resultados base con el identificador de estado normalizado desde stg__status."
+    columns:
+      - name: ID_RESULT
+        description: "Identificador único del resultado."
+        tests:
+          - not_null
+          - unique
+
+      - name: id_race
+        description: "Identificador de la carrera asociada al resultado."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__races')
+                field: id_race
+
+      - name: ID_DRIVER
+        description: "Identificador del piloto asociado al resultado."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__drivers')
+                field: ID_DRIVER
+
+      - name: ID_CONSTRUCTOR
+        description: "Identificador del constructor asociado al resultado."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg__constructors')
+                field: ID_CONSTRUCTOR
+
+      - name: ID_STATUS
+        description: "Identificador del estado final del resultado."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg__status')
+                field: ID_STATUS
+
+      - name: NUMBER
+        description: "Número del piloto o coche en la carrera."
+
+      - name: GRID
+        description: "Posición de salida en parrilla."
+
+      - name: POSITION
+        description: "Posición final del piloto."
+
+      - name: POSITION_TEXT
+        description: "Representación textual de la posición final."
+
+      - name: POSITION_ORDER
+        description: "Orden final de clasificación del piloto."
+
+      - name: POINTS
+        description: "Puntos obtenidos por el piloto en la carrera."
+
+      - name: LAPS
+        description: "Número de vueltas completadas."
+
+      - name: TIME
+        description: "Tiempo final registrado en formato textual."
+
+      - name: MILLISECONDS
+        description: "Tiempo final expresado en milisegundos."
+
+      - name: FASTEST_LAP
+        description: "Número de la vuelta rápida del piloto."
+
+      - name: RANK
+        description: "Ranking asociado a la vuelta rápida."
+
+      - name: FASTEST_LAP_TIME
+        description: "Tiempo de la vuelta rápida."
+
+      - name: FASTEST_LAP_SPEED
+        description: "Velocidad de la vuelta rápida."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."

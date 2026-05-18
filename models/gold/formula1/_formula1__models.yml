@@ -1,24 +1,505 @@
 version: 2
 
 models:
-  - name: dim_drivers
-    description: Dimensión de pilotos para análisis en Gold.
+  - name: dim_circuits
+    description: "Dimensión Gold de circuitos de Fórmula 1. Contiene información descriptiva y geográfica de cada circuito."
     columns:
-      - name: ID_DRIVER
-        description: Identificador único del piloto.
+      - name: ID_CIRCUIT
+        description: "Identificador único del circuito."
         tests:
           - not_null
           - unique
 
+      - name: REF_CIRCUIT
+        description: "Referencia textual o código del circuito."
+
+      - name: CIRCUIT_NAME
+        description: "Nombre del circuito."
+
+      - name: LOCATION
+        description: "Ciudad o ubicación del circuito."
+
+      - name: COUNTRY
+        description: "País donde se encuentra el circuito."
+
+      - name: LATITUDE
+        description: "Latitud geográfica del circuito."
+
+      - name: LONGITUDE
+        description: "Longitud geográfica del circuito."
+
+      - name: ALTITUDE
+        description: "Altitud del circuito."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: dim_constructors
+    description: "Dimensión Gold de constructores de Fórmula 1. Contiene información descriptiva de cada constructor o escudería."
+    columns:
+      - name: ID_CONSTRUCTOR
+        description: "Identificador único del constructor."
+        tests:
+          - not_null
+          - unique
+
+      - name: REF_CONSTRUCTOR
+        description: "Referencia textual o código del constructor."
+
+      - name: CONSTRUCTOR_NAME
+        description: "Nombre del constructor o escudería."
+
+      - name: NATIONALITY
+        description: "Nacionalidad del constructor."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: dim_drivers
+    description: "Dimensión Gold de pilotos de Fórmula 1. Contiene información personal y descriptiva de cada piloto."
+    columns:
+      - name: ID_DRIVER
+        description: "Identificador único del piloto."
+        tests:
+          - not_null
+          - unique
+
+      - name: REF_DRIVER
+        description: "Referencia textual o código del piloto."
+
+      - name: FORENAME
+        description: "Nombre del piloto."
+
+      - name: SURNAME
+        description: "Apellido del piloto."
+
       - name: DRIVER_FULL_NAME
-        description: Nombre completo del piloto.
+        description: "Nombre completo del piloto."
+
+      - name: NUMBER
+        description: "Número asociado al piloto."
+
+      - name: CODE
+        description: "Código corto del piloto."
+
+      - name: DOB
+        description: "Fecha de nacimiento del piloto."
+
+      - name: NATIONALITY
+        description: "Nacionalidad del piloto."
+
+      - name: COUNTRY_OF_RESIDENCE
+        description: "País de residencia del piloto."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: dim_races
+    description: "Dimensión Gold de carreras de Fórmula 1. Contiene información descriptiva de cada carrera, circuito, ronda y fecha."
+    columns:
+      - name: ID_RACE
+        description: "Identificador único de la carrera."
+        tests:
+          - not_null
+          - unique
+
+      - name: ID_CIRCUIT
+        description: "Identificador del circuito donde se celebra la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_circuits')
+                field: ID_CIRCUIT
+
+      - name: RACE_NAME
+        description: "Nombre de la carrera o Gran Premio."
+
+      - name: NUM_ROUND
+        description: "Número de ronda de la carrera dentro de la temporada."
+
+      - name: DATE_DAY
+        description: "Fecha de celebración de la carrera."
+
+      - name: TIME
+        description: "Hora de celebración de la carrera."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: dim_status
+    description: "Dimensión Gold de estados de resultado de carrera. Contiene los posibles estados finales de un piloto en una carrera."
+    columns:
+      - name: ID_STATUS
+        description: "Identificador único del estado."
+        tests:
+          - not_null
+          - unique
+
+      - name: STATUS
+        description: "Descripción del estado del resultado."
+
+
+  - name: fact_constructor_standings
+    description: "Tabla de hechos Gold con la clasificación de constructores por carrera."
+    columns:
+      - name: ID_CONSTRUCTOR_STANDINGS
+        description: "Identificador único del registro de clasificación del constructor."
+        tests:
+          - not_null
+          - unique
+
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_CONSTRUCTOR
+        description: "Identificador del constructor."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_constructors')
+                field: ID_CONSTRUCTOR
+
+      - name: NUM_POINTS
+        description: "Número de puntos acumulados por el constructor."
+
+      - name: POSITION
+        description: "Posición del constructor en la clasificación."
+
+      - name: WINS
+        description: "Número de victorias acumuladas por el constructor."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: fact_constructors_results
+    description: "Tabla de hechos Gold con los resultados de constructores por carrera."
+    columns:
+      - name: ID_CONSTRUCTOR_RESULTS
+        description: "Identificador único del resultado del constructor."
+        tests:
+          - not_null
+          - unique
+
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_CONSTRUCTOR
+        description: "Identificador del constructor."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_constructors')
+                field: ID_CONSTRUCTOR
+
+      - name: POINTS
+        description: "Puntos obtenidos por el constructor en la carrera."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: fact_driver_standings
+    description: "Tabla de hechos Gold con la clasificación de pilotos por carrera."
+    columns:
+      - name: ID_DRIVER_STANDINGS
+        description: "Identificador único del registro de clasificación del piloto."
+        tests:
+          - not_null
+          - unique
+
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_DRIVER
+        description: "Identificador del piloto."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drivers')
+                field: ID_DRIVER
+
+      - name: NUM_POINTS
+        description: "Número de puntos acumulados por el piloto."
+
+      - name: NUM_POSITION
+        description: "Posición numérica del piloto en la clasificación."
+
+      - name: POSITION_TEXT
+        description: "Representación textual de la posición del piloto."
+
+      - name: NUM_WINS
+        description: "Número de victorias acumuladas por el piloto."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: fact_lap_times
+    description: "Tabla de hechos Gold con los tiempos de vuelta de los pilotos por carrera."
+    columns:
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_DRIVER
+        description: "Identificador del piloto."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drivers')
+                field: ID_DRIVER
+
+      - name: DATE_DAY
+        description: "Fecha de la carrera."
+
+      - name: ID_CIRCUIT
+        description: "Identificador del circuito asociado a la carrera."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_circuits')
+                field: ID_CIRCUIT
+
+      - name: NUM_LAP
+        description: "Número de vuelta."
         tests:
           - not_null
 
-      - name: CODE
-        description: Código de tres letras del piloto.
+      - name: NUM_POSITION
+        description: "Posición del piloto en la vuelta."
 
-      - name: NATIONALITY
-        description: Nacionalidad del piloto.
+      - name: TIME
+        description: "Tiempo de la vuelta en formato textual."
 
-  
+      - name: NUM_MILLISECONDS
+        description: "Tiempo de la vuelta expresado en milisegundos."
+        tests:
+          - not_null
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: fact_pit_stops
+    description: "Tabla de hechos Gold con las paradas en boxes realizadas por los pilotos durante las carreras."
+    columns:
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_DRIVER
+        description: "Identificador del piloto."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drivers')
+                field: ID_DRIVER
+
+      - name: NUM_STOP
+        description: "Número de parada en boxes."
+
+      - name: NUM_LAP
+        description: "Número de vuelta en la que se realiza la parada."
+
+      - name: NAME_TIME
+        description: "Hora de la parada en boxes."
+
+      - name: NAME_DURATION
+        description: "Duración textual de la parada en boxes."
+
+      - name: NUM_MILLISECONDS
+        description: "Duración de la parada expresada en milisegundos."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: fact_qualifying
+    description: "Tabla de hechos Gold con los resultados de clasificación de los pilotos."
+    columns:
+      - name: ID_QUALIFY
+        description: "Identificador único del registro de clasificación."
+        tests:
+          - not_null
+          - unique
+
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_DRIVER
+        description: "Identificador del piloto."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drivers')
+                field: ID_DRIVER
+
+      - name: ID_CONSTRUCTOR
+        description: "Identificador del constructor."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_constructors')
+                field: ID_CONSTRUCTOR
+
+      - name: ID_CIRCUIT
+        description: "Identificador del circuito."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_circuits')
+                field: ID_CIRCUIT
+
+      - name: DATE_DAY
+        description: "Fecha de la carrera."
+
+      - name: NUM_DRIVER_NUMBER
+        description: "Número del piloto en la clasificación."
+
+      - name: NUM_POSITION
+        description: "Posición obtenida en la clasificación."
+
+      - name: NUM_Q1
+        description: "Tiempo registrado en la sesión Q1."
+
+      - name: NUM_Q2
+        description: "Tiempo registrado en la sesión Q2."
+
+      - name: NUM_Q3
+        description: "Tiempo registrado en la sesión Q3."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
+
+
+  - name: fact_results
+    description: "Tabla de hechos Gold con los resultados finales de los pilotos en cada carrera."
+    columns:
+      - name: ID_RESULT
+        description: "Identificador único del resultado."
+        tests:
+          - not_null
+          - unique
+
+      - name: ID_RACE
+        description: "Identificador de la carrera."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: ID_RACE
+
+      - name: ID_DRIVER
+        description: "Identificador del piloto."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drivers')
+                field: ID_DRIVER
+
+      - name: ID_CONSTRUCTOR
+        description: "Identificador del constructor."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_constructors')
+                field: ID_CONSTRUCTOR
+
+      - name: ID_STATUS
+        description: "Identificador del estado final del resultado."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_status')
+                field: ID_STATUS
+
+      - name: NUM_NUMBER
+        description: "Número del piloto en la carrera."
+
+      - name: NUM_GRID
+        description: "Posición de salida en la parrilla."
+
+      - name: NUM_POSITION
+        description: "Posición final numérica del piloto."
+
+      - name: DESC_POSITION_TEXT
+        description: "Descripción textual de la posición final."
+
+      - name: NUM_POSITION_ORDER
+        description: "Orden final de posición del piloto."
+
+      - name: NUM_POINTS
+        description: "Puntos obtenidos por el piloto."
+
+      - name: NUM_LAPS
+        description: "Número de vueltas completadas."
+
+      - name: DESC_TIME
+        description: "Tiempo final registrado en formato textual."
+
+      - name: NUM_MILLISECONDS
+        description: "Tiempo final expresado en milisegundos."
+
+      - name: NUM_FASTEST_LAP
+        description: "Número de la vuelta rápida del piloto."
+
+      - name: NUM_RANK
+        description: "Ranking asociado a la vuelta rápida."
+
+      - name: DESC_FASTEST_LAP_TIME
+        description: "Tiempo de la vuelta rápida en formato textual."
+
+      - name: NUM_FASTEST_LAP_SPEED
+        description: "Velocidad de la vuelta rápida."
+
+      - name: LOAD_TIMESTAMP
+        description: "Fecha y hora de carga del registro."
