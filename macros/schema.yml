@@ -1,0 +1,23 @@
+version: 2
+
+macros:
+  - name: clean_text
+    description: "{{ doc('clean_text') }}"
+    arguments:
+      - name: column_name
+        type: string
+        description: "Nombre de la columna de texto sobre la que se aplicarán las reglas de limpieza de codificación."
+
+  - name: clean_nulls
+    description: "{{ doc('clean_nulls') }}"
+    arguments:
+      - name: column_name
+        type: string
+        description: "Nombre de la columna o expresión SQL sobre la que se aplicarán las reglas de limpieza de nulos representados como texto."
+
+  - name: generate_driver_code
+    description: "{{ doc('generate_driver_code') }}"
+    arguments:
+      - name: column_name
+        type: string
+        description: "Nombre de la columna o expresión SQL que contiene el apellido del piloto a partir del cual se generará el código de tres letras."

@@ -1,0 +1,5 @@
+version: 2
+
+tests:
+  - name: races_time_cleaning
+    description: '{{ doc("races_time_cleaning") }}'

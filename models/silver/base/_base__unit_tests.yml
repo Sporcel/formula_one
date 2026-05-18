@@ -1,0 +1,92 @@
+version: 2
+
+unit_tests:
+  - name: test_drivers_name_corrections_and_code
+    description: >
+      Comprueba que el modelo stg__drivers aplica correctamente las correcciones
+      manuales de base__driver_name_corrections y genera el CODE de tres letras
+      a partir del SURNAME corregido.
+    model: stg__drivers
+
+    given:
+      - input: ref('base__drivers')
+        rows:
+          - {
+              ID_DRIVER: 8,
+              REF_DRIVER: 'raikkonen',
+              NUMBER: 7,
+              FORENAME: 'Kimi',
+              SURNAME: 'R_ikk_nen',
+              DOB: '1979-10-17',
+              NATIONALITY: 'Finnish',
+              LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+            }
+          - {
+              ID_DRIVER: 815,
+              REF_DRIVER: 'perez',
+              NUMBER: 11,
+              FORENAME: 'Sergio',
+              SURNAME: 'Perez',
+              DOB: '1990-01-26',
+              NATIONALITY: 'Mexican',
+              LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+            }
+          - {
+              ID_DRIVER: 1,
+              REF_DRIVER: 'hamilton',
+              NUMBER: 44,
+              FORENAME: 'Lewis',
+              SURNAME: 'Hamilton',
+              DOB: '1985-01-07',
+              NATIONALITY: 'British',
+              LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+            }
+
+      - input: ref('base__driver_name_corrections')
+        rows:
+          - {
+              ID_DRIVER: 8,
+              corrected_forename: 'Kimi',
+              corrected_surname: 'Räikkönen'
+            }
+          - {
+              ID_DRIVER: 815,
+              corrected_forename: 'Sergio',
+              corrected_surname: 'Pérez'
+            }
+
+    expect:
+      rows:
+        - {
+            ID_DRIVER: 8,
+            REF_DRIVER: 'raikkonen',
+            NUMBER: 7,
+            CODE: 'RAI',
+            FORENAME: 'Kimi',
+            SURNAME: 'Räikkönen',
+            DOB: '1979-10-17',
+            NATIONALITY: 'Finnish',
+            LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+          }
+        - {
+            ID_DRIVER: 815,
+            REF_DRIVER: 'perez',
+            NUMBER: 11,
+            CODE: 'PER',
+            FORENAME: 'Sergio',
+            SURNAME: 'Pérez',
+            DOB: '1990-01-26',
+            NATIONALITY: 'Mexican',
+            LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+          }
+        - {
+            ID_DRIVER: 1,
+            REF_DRIVER: 'hamilton',
+            NUMBER: 44,
+            CODE: 'HAM',
+            FORENAME: 'Lewis',
+            SURNAME: 'Hamilton',
+            DOB: '1985-01-07',
+            NATIONALITY: 'British',
+            LOAD_TIMESTAMP: '2024-01-01 00:00:00'
+          }

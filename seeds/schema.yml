@@ -1,0 +1,33 @@
+version: 2
+
+seeds:
+  - name: circuits_altitude
+    description: '{{ doc("circuits_altitude") }}'
+    columns:
+      - name: circuitid
+        description: Identificador único del circuito.
+        tests:
+          - not_null
+          - unique
+
+      - name: alt
+        description: Altitud del circuito.
+
+  - name: driver_name_corrections
+    description: '{{ doc("driver_name_corrections") }}'
+    columns:
+      - name: ID_DRIVER
+        description: Identificador único del piloto que debe corregirse.
+        tests:
+          - not_null
+          - unique
+
+      - name: forename
+        description: Nombre corregido del piloto.
+        tests:
+          - not_null
+
+      - name: surname
+        description: Apellido corregido del piloto.
+        tests:
+          - not_null

@@ -1,0 +1,261 @@
+version: 2
+
+sources:
+  - name: kaggle_f1
+    description: '{{ doc("kaggle_f1_source") }}'
+    database: "{{ env_var('DBT_ENVIRONMENTS') }}_bronze_db"
+    tables:
+      - name: circuits
+        columns:
+          - name: circuitid
+            data_type: number
+          - name: circuitref
+            data_type: varchar
+          - name: name
+            data_type: varchar
+          - name: location
+            data_type: varchar
+          - name: country
+            data_type: varchar
+          - name: lat
+            data_type: number
+          - name: lng
+            data_type: number
+          - name: alt
+            data_type: number
+          - name: url
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: constructor_results
+        columns:
+          - name: constructorresultsid
+            data_type: number
+          - name: raceid
+            data_type: number
+          - name: constructorid
+            data_type: number
+          - name: points
+            data_type: number
+          - name: status
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: constructor_standings
+        columns:
+          - name: constructorstandingsid
+            data_type: number
+          - name: raceid
+            data_type: number
+          - name: constructorid
+            data_type: number
+          - name: points
+            data_type: float
+          - name: position
+            data_type: number
+          - name: positiontext
+            data_type: varchar
+          - name: wins
+            data_type: number
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: constructors
+        columns:
+          - name: constructorid
+            data_type: number
+          - name: constructorref
+            data_type: varchar
+          - name: name
+            data_type: varchar
+          - name: nationality
+            data_type: varchar
+          - name: url
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: driver_standings
+        columns:
+          - name: driverstandingsid
+            data_type: number
+          - name: raceid
+            data_type: number
+          - name: driverid
+            data_type: number
+          - name: points
+            data_type: number
+          - name: position
+            data_type: number
+          - name: positiontext
+            data_type: varchar
+          - name: wins
+            data_type: number
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: drivers
+        columns:
+          - name: driverid
+            data_type: number
+          - name: driverref
+            data_type: varchar
+          - name: number
+            data_type: number
+          - name: code
+            data_type: varchar
+          - name: forename
+            data_type: varchar
+          - name: surname
+            data_type: varchar
+          - name: dob
+            data_type: varchar
+          - name: nationality
+            data_type: varchar
+          - name: url
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+          - name: country_of_residence
+            data_type: varchar  
+
+      - name: laptimes
+        columns:
+          - name: raceid
+            data_type: number
+          - name: driverid
+            data_type: number
+          - name: lap
+            data_type: number
+          - name: position
+            data_type: number
+          - name: time
+            data_type: varchar
+          - name: milliseconds
+            data_type: number
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: pitstops
+        columns:
+          - name: raceid
+            data_type: number
+          - name: driverid
+            data_type: number
+          - name: stop
+            data_type: number
+          - name: lap
+            data_type: number
+          - name: time
+            data_type: time
+          - name: duration
+            data_type: varchar
+          - name: milliseconds
+            data_type: number
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: qualifying
+        columns:
+          - name: qualifyid
+            data_type: number
+          - name: raceid
+            data_type: number
+          - name: driverid
+            data_type: number
+          - name: constructorid
+            data_type: number
+          - name: number
+            data_type: number
+          - name: position
+            data_type: number
+          - name: q1
+            data_type: varchar
+          - name: q2
+            data_type: varchar
+          - name: q3
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: races
+        columns:
+          - name: raceid
+            data_type: number
+          - name: year
+            data_type: number
+          - name: round
+            data_type: number
+          - name: circuitid
+            data_type: number
+          - name: name
+            data_type: varchar
+          - name: date
+            data_type: date
+          - name: time
+            data_type: varchar
+          - name: url
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: results
+        columns:
+          - name: resultid
+            data_type: number
+          - name: raceid
+            data_type: number
+          - name: driverid
+            data_type: number
+          - name: constructorid
+            data_type: number
+          - name: number
+            data_type: number
+          - name: grid
+            data_type: number
+          - name: position
+            data_type: number
+          - name: positiontext
+            data_type: varchar
+          - name: positionorder
+            data_type: number
+          - name: points
+            data_type: number
+          - name: laps
+            data_type: number
+          - name: time
+            data_type: varchar
+          - name: milliseconds
+            data_type: number
+          - name: fastestlap
+            data_type: number
+          - name: rank
+            data_type: number
+          - name: fastestlaptime
+            data_type: varchar
+          - name: fastestlapspeed
+            data_type: varchar
+          - name: statusid
+            data_type: number
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: seasons
+        columns:
+          - name: year
+            data_type: number
+          - name: url
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
+
+      - name: status
+        columns:
+          - name: statusid
+            data_type: number
+          - name: status
+            data_type: varchar
+          - name: load_timestamp
+            data_type: timestamp_ntz
