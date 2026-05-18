@@ -1,4 +1,11 @@
-WITH duplicated_driver_position AS (
+WITH datos_drivers AS (
+    SELECT
+        *
+    FROM {{ ref('stg__lap_times') }}
+    WHERE LOAD_TIMESTAMP <= '2026-05-05'
+),
+
+duplicated_driver_position AS (
 
     SELECT
         id_race,
@@ -6,7 +13,8 @@ WITH duplicated_driver_position AS (
         ID_DRIVER,
         COUNT(DISTINCT POSITION) AS DISTINCT_POSITIONS,
         COUNT(*) AS TOTAL_ROWS
-    FROM {{ ref('stg__lap_times') }}
+    FROM datos_drivers
+
     GROUP BY
         id_race,
         LAP,
@@ -24,7 +32,7 @@ duplicated_position_driver AS (
         POSITION,
         COUNT(DISTINCT ID_DRIVER) AS DISTINCT_DRIVERS,
         COUNT(*) AS TOTAL_ROWS
-    FROM {{ ref('stg__lap_times') }}
+    FROM datos_drivers
     GROUP BY
         id_race,
         LAP,

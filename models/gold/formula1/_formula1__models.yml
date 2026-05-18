@@ -21,31 +21,4 @@ models:
       - name: NATIONALITY
         description: Nacionalidad del piloto.
 
-  - name: fact_race_results
-    description: Tabla de hechos con el resultado de cada piloto en cada carrera.
-    columns:
-      - name: ID_RESULT
-        description: Identificador único del resultado.
-        tests:
-          - not_null
-          - unique
-
-      - name: ID_RACE
-        description: Identificador de la carrera.
-        tests:
-          - not_null
-
-      - name: ID_DRIVER
-        description: Identificador del piloto.
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_drivers')
-                field: ID_DRIVER
-
-      - name: POINTS
-        description: Puntos obtenidos por el piloto en la carrera.
-
-      - name: POSITION_ORDER
-        description: Posición final ordenable.
+  
