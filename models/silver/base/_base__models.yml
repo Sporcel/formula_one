@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: base__altitude
-    description: Modelo base que expone las altitudes corregidas de circuitos desde el seed circuits_altitude.
+    description: Modelo base que expone la altitud corregida de circuitos desde el seed circuits_altitude.
     columns:
       - name: id_circuit
         description: Identificador único del circuito.
@@ -81,7 +81,7 @@ models:
     description: '{{ doc("base__drivers") }}'
     columns:
       - name: ID_DRIVER
-        description: Identificador único del piloto.
+        description: '{{ doc("base__drivers") }}'
         tests:
           - not_null
           - unique

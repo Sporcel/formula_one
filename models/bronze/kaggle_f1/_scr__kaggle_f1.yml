@@ -6,6 +6,15 @@ sources:
     database: "{{ env_var('DBT_ENVIRONMENTS') }}_bronze_db"
     tables:
       - name: circuits
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour  
         columns:
           - name: circuitid
             data_type: number
@@ -29,6 +38,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: constructor_results
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour  
         columns:
           - name: constructorresultsid
             data_type: number
@@ -44,6 +62,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: constructor_standings
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour         
         columns:
           - name: constructorstandingsid
             data_type: number
@@ -63,6 +90,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: constructors
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: constructorid
             data_type: number
@@ -78,6 +114,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: driver_standings
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: driverstandingsid
             data_type: number
@@ -97,6 +142,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: drivers
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: driverid
             data_type: number
@@ -122,6 +176,15 @@ sources:
             data_type: varchar  
 
       - name: laptimes
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: raceid
             data_type: number
@@ -139,6 +202,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: pitstops
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: raceid
             data_type: number
@@ -158,6 +230,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: qualifying
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: qualifyid
             data_type: number
@@ -181,6 +262,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: races
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: raceid
             data_type: number
@@ -202,6 +292,15 @@ sources:
             data_type: timestamp_ntz
 
       - name: results
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour 
         columns:
           - name: resultid
             data_type: number
@@ -242,20 +341,4 @@ sources:
           - name: load_timestamp
             data_type: timestamp_ntz
 
-      - name: seasons
-        columns:
-          - name: year
-            data_type: number
-          - name: url
-            data_type: varchar
-          - name: load_timestamp
-            data_type: timestamp_ntz
-
-      - name: status
-        columns:
-          - name: statusid
-            data_type: number
-          - name: status
-            data_type: varchar
-          - name: load_timestamp
-            data_type: timestamp_ntz
+      

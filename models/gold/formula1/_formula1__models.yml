@@ -144,7 +144,7 @@ models:
         description: "Descripción del estado del resultado."
 
 
-  - name: fact_constructor_standings
+  - name: fct_constructor_standings
     description: "Tabla de hechos Gold con la clasificación de constructores por carrera."
     columns:
       - name: ID_CONSTRUCTOR_STANDINGS
@@ -184,7 +184,7 @@ models:
         description: "Fecha y hora de carga del registro."
 
 
-  - name: fact_constructors_results
+  - name: fct_constructors_results
     description: "Tabla de hechos Gold con los resultados de constructores por carrera."
     columns:
       - name: ID_CONSTRUCTOR_RESULTS
@@ -218,7 +218,7 @@ models:
         description: "Fecha y hora de carga del registro."
 
 
-  - name: fact_driver_standings
+  - name: fct_driver_standings
     description: "Tabla de hechos Gold con la clasificación de pilotos por carrera."
     columns:
       - name: ID_DRIVER_STANDINGS
@@ -261,7 +261,7 @@ models:
         description: "Fecha y hora de carga del registro."
 
 
-  - name: fact_lap_times
+  - name: fct_lap_times
     description: "Tabla de hechos Gold con los tiempos de vuelta de los pilotos por carrera."
     columns:
       - name: ID_RACE
@@ -313,7 +313,7 @@ models:
         description: "Fecha y hora de carga del registro."
 
 
-  - name: fact_pit_stops
+  - name: fct_pit_stops
     description: "Tabla de hechos Gold con las paradas en boxes realizadas por los pilotos durante las carreras."
     columns:
       - name: ID_RACE
@@ -353,7 +353,7 @@ models:
         description: "Fecha y hora de carga del registro."
 
 
-  - name: fact_qualifying
+  - name: fct_qualifying
     description: "Tabla de hechos Gold con los resultados de clasificación de los pilotos."
     columns:
       - name: ID_QUALIFY
@@ -418,7 +418,7 @@ models:
         description: "Fecha y hora de carga del registro."
 
 
-  - name: fact_results
+  - name: fct_results
     description: "Tabla de hechos Gold con los resultados finales de los pilotos en cada carrera."
     columns:
       - name: ID_RESULT
