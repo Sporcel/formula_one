@@ -1,4 +1,5 @@
 version: 2
+
 models:
   - name: stg__drivers
     description: "{{ doc('silver_formula1__stg__drivers') }}"
@@ -8,32 +9,41 @@ models:
         tests:
           - not_null
           - unique
+
       - name: REF_DRIVER
         description: "{{ doc('silver_formula1__stg__drivers__ref_driver') }}"
         tests:
           - not_null
           - unique
+
       - name: NUMBER
         description: "{{ doc('silver_formula1__stg__drivers__number') }}"
+
       - name: CODE
         description: "{{ doc('silver_formula1__stg__drivers__code') }}"
+
       - name: FORENAME
         description: "{{ doc('silver_formula1__stg__drivers__forename') }}"
         tests:
           - not_null
+
       - name: SURNAME
         description: "{{ doc('silver_formula1__stg__drivers__surname') }}"
         tests:
           - not_null
+
       - name: DOB
         description: "{{ doc('silver_formula1__stg__drivers__dob') }}"
+
       - name: NATIONALITY
         description: "{{ doc('silver_formula1__stg__drivers__nationality') }}"
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__drivers__load_timestamp') }}"
+
       - name: COUNTRY_OF_RESIDENCE
         description: "{{ doc('silver_formula1__stg__drivers__country_of_residence') }}"
-        
+
   - name: stg__circuits
     description: "{{ doc('silver_formula1__stg__circuits') }}"
     columns:
@@ -42,27 +52,36 @@ models:
         tests:
           - not_null
           - unique
+
       - name: ref_circuit
         description: "{{ doc('silver_formula1__stg__circuits__ref_circuit') }}"
         tests:
           - not_null
           - unique
+
       - name: name
         description: "{{ doc('silver_formula1__stg__circuits__name') }}"
         tests:
           - not_null
+
       - name: location
         description: "{{ doc('silver_formula1__stg__circuits__location') }}"
+
       - name: country
         description: "{{ doc('silver_formula1__stg__circuits__country') }}"
+
       - name: latitude
         description: "{{ doc('silver_formula1__stg__circuits__latitude') }}"
+
       - name: longitude
         description: "{{ doc('silver_formula1__stg__circuits__longitude') }}"
+
       - name: altitude
         description: "{{ doc('silver_formula1__stg__circuits__altitude') }}"
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__circuits__load_timestamp') }}"
+
   - name: stg__status
     description: "{{ doc('silver_formula1__stg__status') }}"
     columns:
@@ -71,11 +90,13 @@ models:
         tests:
           - not_null
           - unique
+
       - name: STATUS
         description: "{{ doc('silver_formula1__stg__status__status') }}"
         tests:
           - not_null
           - unique
+
   - name: stg__races
     description: "{{ doc('silver_formula1__stg__races') }}"
     columns:
@@ -84,10 +105,12 @@ models:
         tests:
           - not_null
           - unique
+
       - name: ROUND
         description: "{{ doc('silver_formula1__stg__races__round') }}"
         tests:
           - not_null
+
       - name: id_circuit
         description: "{{ doc('silver_formula1__stg__races__id_circuit') }}"
         tests:
@@ -96,18 +119,23 @@ models:
               arguments:
                 to: ref('stg__circuits')
                 field: id_circuit
+
       - name: NAME
         description: "{{ doc('silver_formula1__stg__races__name') }}"
         tests:
           - not_null
+
       - name: DATE
         description: "{{ doc('silver_formula1__stg__races__date') }}"
         tests:
           - not_null
+
       - name: TIME
         description: "{{ doc('silver_formula1__stg__races__time') }}"
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__races__load_timestamp') }}"
+
   - name: stg__constructors
     description: "{{ doc('silver_formula1__stg__constructors') }}"
     columns:
@@ -116,21 +144,26 @@ models:
         tests:
           - not_null
           - unique
+
       - name: REF_CONSTRUCTOR
         description: "{{ doc('silver_formula1__stg__constructors__ref_constructor') }}"
         tests:
           - not_null
           - unique
+
       - name: NAME
         description: "{{ doc('silver_formula1__stg__constructors__name') }}"
         tests:
           - not_null
+
       - name: NATIONALITY
         description: "{{ doc('silver_formula1__stg__constructors__nationality') }}"
         tests:
           - not_null
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__constructors__load_timestamp') }}"
+
   - name: stg__constructor_results
     description: "{{ doc('silver_formula1__stg__constructor_results') }}"
     tests:
@@ -146,6 +179,7 @@ models:
         tests:
           - not_null
           - unique
+
       - name: id_race
         description: "{{ doc('silver_formula1__stg__constructor_results__id_race') }}"
         tests:
@@ -154,6 +188,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_CONSTRUCTOR
         description: "{{ doc('silver_formula1__stg__constructor_results__id_constructor') }}"
         tests:
@@ -162,14 +197,18 @@ models:
               arguments:
                 to: ref('stg__constructors')
                 field: ID_CONSTRUCTOR
+
       - name: POINTS
         description: "{{ doc('silver_formula1__stg__constructor_results__points') }}"
         tests:
           - not_null
+
       - name: STATUS
         description: "{{ doc('silver_formula1__stg__constructor_results__status') }}"
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__constructor_results__load_timestamp') }}"
+
   - name: stg__qualifying
     description: "{{ doc('silver_formula1__stg__qualifying') }}"
     columns:
@@ -178,6 +217,7 @@ models:
         tests:
           - not_null
           - unique
+
       - name: id_race
         description: "{{ doc('silver_formula1__stg__qualifying__id_race') }}"
         tests:
@@ -186,6 +226,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_DRIVER
         description: "{{ doc('silver_formula1__stg__qualifying__id_driver') }}"
         tests:
@@ -194,6 +235,7 @@ models:
               arguments:
                 to: ref('stg__drivers')
                 field: ID_DRIVER
+
       - name: ID_CONSTRUCTOR
         description: "{{ doc('silver_formula1__stg__qualifying__id_constructor') }}"
         tests:
@@ -202,20 +244,27 @@ models:
               arguments:
                 to: ref('stg__constructors')
                 field: ID_CONSTRUCTOR
+
       - name: NUMBER
         description: "{{ doc('silver_formula1__stg__qualifying__number') }}"
+
       - name: POSITION
         description: "{{ doc('silver_formula1__stg__qualifying__position') }}"
         tests:
           - not_null
+
       - name: Q1
         description: "{{ doc('silver_formula1__stg__qualifying__q1') }}"
+
       - name: Q2
         description: "{{ doc('silver_formula1__stg__qualifying__q2') }}"
+
       - name: Q3
         description: "{{ doc('silver_formula1__stg__qualifying__q3') }}"
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__qualifying__load_timestamp') }}"
+
   - name: stg__driver_standings
     description: "{{ doc('silver_formula1__stg__driver_standings') }}"
     columns:
@@ -224,6 +273,7 @@ models:
         tests:
           - not_null
           - unique
+
       - name: id_race
         description: "{{ doc('silver_formula1__stg__driver_standings__id_race') }}"
         tests:
@@ -232,6 +282,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_DRIVER
         description: "{{ doc('silver_formula1__stg__driver_standings__id_driver') }}"
         tests:
@@ -240,22 +291,28 @@ models:
               arguments:
                 to: ref('stg__drivers')
                 field: ID_DRIVER
+
       - name: POINTS
         description: "{{ doc('silver_formula1__stg__driver_standings__points') }}"
         tests:
           - not_null
+
       - name: POSITION
         description: "{{ doc('silver_formula1__stg__driver_standings__position') }}"
         tests:
           - not_null
+
       - name: POSITION_TEXT
         description: "{{ doc('silver_formula1__stg__driver_standings__position_text') }}"
+
       - name: WINS
         description: "{{ doc('silver_formula1__stg__driver_standings__wins') }}"
         tests:
           - not_null
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__driver_standings__load_timestamp') }}"
+
   - name: stg__constructors_standings
     description: "{{ doc('silver_formula1__stg__constructors_standings') }}"
     columns:
@@ -264,6 +321,7 @@ models:
         tests:
           - not_null
           - unique
+
       - name: id_race
         description: "{{ doc('silver_formula1__stg__constructors_standings__id_race') }}"
         tests:
@@ -272,6 +330,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_CONSTRUCTOR
         description: "{{ doc('silver_formula1__stg__constructors_standings__id_constructor') }}"
         tests:
@@ -280,22 +339,28 @@ models:
               arguments:
                 to: ref('stg__constructors')
                 field: ID_CONSTRUCTOR
+
       - name: POINTS
         description: "{{ doc('silver_formula1__stg__constructors_standings__points') }}"
         tests:
           - not_null
+
       - name: POSITION
         description: "{{ doc('silver_formula1__stg__constructors_standings__position') }}"
         tests:
           - not_null
+
       - name: POSITION_TEXT
         description: "{{ doc('silver_formula1__stg__constructors_standings__position_text') }}"
+
       - name: WINS
         description: "{{ doc('silver_formula1__stg__constructors_standings__wins') }}"
         tests:
           - not_null
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__constructors_standings__load_timestamp') }}"
+
   - name: stg__pitstops
     description: "{{ doc('silver_formula1__stg__pitstops') }}"
     columns:
@@ -307,6 +372,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_DRIVER
         description: "{{ doc('silver_formula1__stg__pitstops__id_driver') }}"
         tests:
@@ -315,24 +381,31 @@ models:
               arguments:
                 to: ref('stg__drivers')
                 field: ID_DRIVER
+
       - name: STOP
         description: "{{ doc('silver_formula1__stg__pitstops__stop') }}"
         tests:
           - not_null
+
       - name: LAP
         description: "{{ doc('silver_formula1__stg__pitstops__lap') }}"
         tests:
           - not_null
+
       - name: TIME
         description: "{{ doc('silver_formula1__stg__pitstops__time') }}"
+
       - name: DURATION
         description: "{{ doc('silver_formula1__stg__pitstops__duration') }}"
+
       - name: MILLISECONDS
         description: "{{ doc('silver_formula1__stg__pitstops__milliseconds') }}"
         tests:
           - not_null
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__pitstops__load_timestamp') }}"
+
   - name: stg__lap_times
     description: "{{ doc('silver_formula1__stg__lap_times') }}"
     columns:
@@ -344,6 +417,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_DRIVER
         description: "{{ doc('silver_formula1__stg__lap_times__id_driver') }}"
         tests:
@@ -352,22 +426,28 @@ models:
               arguments:
                 to: ref('stg__drivers')
                 field: ID_DRIVER
+
       - name: LAP
         description: "{{ doc('silver_formula1__stg__lap_times__lap') }}"
         tests:
           - not_null
+
       - name: POSITION
         description: "{{ doc('silver_formula1__stg__lap_times__position') }}"
         tests:
           - not_null
+
       - name: TIME
         description: "{{ doc('silver_formula1__stg__lap_times__time') }}"
+
       - name: MILLISECONDS
         description: "{{ doc('silver_formula1__stg__lap_times__milliseconds') }}"
         tests:
           - not_null
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__lap_times__load_timestamp') }}"
+
   - name: stg__results
     description: "{{ doc('silver_formula1__stg__results') }}"
     columns:
@@ -376,6 +456,7 @@ models:
         tests:
           - not_null
           - unique
+
       - name: id_race
         description: "{{ doc('silver_formula1__stg__results__id_race') }}"
         tests:
@@ -384,6 +465,7 @@ models:
               arguments:
                 to: ref('stg__races')
                 field: id_race
+
       - name: ID_DRIVER
         description: "{{ doc('silver_formula1__stg__results__id_driver') }}"
         tests:
@@ -392,6 +474,7 @@ models:
               arguments:
                 to: ref('stg__drivers')
                 field: ID_DRIVER
+
       - name: ID_CONSTRUCTOR
         description: "{{ doc('silver_formula1__stg__results__id_constructor') }}"
         tests:
@@ -400,6 +483,7 @@ models:
               arguments:
                 to: ref('stg__constructors')
                 field: ID_CONSTRUCTOR
+
       - name: ID_STATUS
         description: "{{ doc('silver_formula1__stg__results__id_status') }}"
         tests:
@@ -407,31 +491,45 @@ models:
               arguments:
                 to: ref('stg__status')
                 field: ID_STATUS
+
       - name: NUMBER
         description: "{{ doc('silver_formula1__stg__results__number') }}"
+
       - name: GRID
         description: "{{ doc('silver_formula1__stg__results__grid') }}"
+
       - name: POSITION
         description: "{{ doc('silver_formula1__stg__results__position') }}"
+
       - name: POSITION_TEXT
         description: "{{ doc('silver_formula1__stg__results__position_text') }}"
+
       - name: POSITION_ORDER
         description: "{{ doc('silver_formula1__stg__results__position_order') }}"
+
       - name: POINTS
         description: "{{ doc('silver_formula1__stg__results__points') }}"
+
       - name: LAPS
         description: "{{ doc('silver_formula1__stg__results__laps') }}"
+
       - name: TIME
         description: "{{ doc('silver_formula1__stg__results__time') }}"
+
       - name: MILLISECONDS
         description: "{{ doc('silver_formula1__stg__results__milliseconds') }}"
+
       - name: FASTEST_LAP
         description: "{{ doc('silver_formula1__stg__results__fastest_lap') }}"
+
       - name: RANK
         description: "{{ doc('silver_formula1__stg__results__rank') }}"
+
       - name: FASTEST_LAP_TIME
         description: "{{ doc('silver_formula1__stg__results__fastest_lap_time') }}"
+
       - name: FASTEST_LAP_SPEED
         description: "{{ doc('silver_formula1__stg__results__fastest_lap_speed') }}"
+
       - name: LOAD_TIMESTAMP
         description: "{{ doc('silver_formula1__stg__results__load_timestamp') }}"

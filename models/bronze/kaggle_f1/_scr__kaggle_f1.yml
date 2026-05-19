@@ -6,15 +6,6 @@ sources:
     database: "{{ env_var('DBT_ENVIRONMENTS') }}_bronze_db"
     tables:
       - name: circuits
-        config:
-          loaded_at_field: LOAD_TIMESTAMP
-          freshness:
-            warn_after:
-              count: 24
-              period: hour
-            error_after:
-              count: 48
-              period: hour  
         columns:
           - name: circuitid
             data_type: number
@@ -90,15 +81,6 @@ sources:
             data_type: timestamp_ntz
 
       - name: constructors
-        config:
-          loaded_at_field: LOAD_TIMESTAMP
-          freshness:
-            warn_after:
-              count: 24
-              period: hour
-            error_after:
-              count: 48
-              period: hour 
         columns:
           - name: constructorid
             data_type: number
@@ -114,15 +96,6 @@ sources:
             data_type: timestamp_ntz
 
       - name: driver_standings
-        config:
-          loaded_at_field: LOAD_TIMESTAMP
-          freshness:
-            warn_after:
-              count: 24
-              period: hour
-            error_after:
-              count: 48
-              period: hour 
         columns:
           - name: driverstandingsid
             data_type: number
@@ -142,15 +115,6 @@ sources:
             data_type: timestamp_ntz
 
       - name: drivers
-        config:
-          loaded_at_field: LOAD_TIMESTAMP
-          freshness:
-            warn_after:
-              count: 24
-              period: hour
-            error_after:
-              count: 48
-              period: hour 
         columns:
           - name: driverid
             data_type: number
