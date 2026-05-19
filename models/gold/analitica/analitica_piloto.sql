@@ -2,13 +2,14 @@ WITH results AS (
 
     SELECT *
     FROM {{ ref('fct_results') }}
-
+    WHERE LOAD_TIMESTAMP <= '2026-05-05T13:17:28.705'
 ),
 
 drivers AS (
 
     SELECT *
     FROM {{ ref('dim_drivers') }}
+    WHERE LOAD_TIMESTAMP <= '2026-05-05T13:17:28.705'
 
 ),
 
@@ -16,6 +17,7 @@ races AS (
 
     SELECT *
     FROM {{ ref('dim_races') }}
+    WHERE LOAD_TIMESTAMP <= '2026-05-05T13:17:28.705'
 
 ),
 
@@ -60,7 +62,7 @@ TOP_10 AS (
 
     FROM INTERMEDIA
     GROUP BY 1
-    QUALIFY RANK() OVER (PARTITION BY NAME_DRIVER ORDER BY TOTAL DESC) < 10
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY NAME_DRIVER ORDER BY TOTAL DESC) < 10
 )
 
 SELECT
