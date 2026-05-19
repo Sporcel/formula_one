@@ -6,6 +6,7 @@ WITH circuits AS (
 
     SELECT *
     FROM {{ ref('dim_circuits') }}
+    WHERE LOAD_TIMESTAMP <= '2026-05-05T13:17:28.705'
 
 ),
 
@@ -13,6 +14,7 @@ races AS (
 
     SELECT *
     FROM {{ ref('dim_races') }}
+    WHERE LOAD_TIMESTAMP <= '2026-05-05T13:17:28.705'
 
 ),
 
@@ -20,6 +22,7 @@ results AS (
 
     SELECT *
     FROM {{ ref('fct_results') }}
+    WHERE LOAD_TIMESTAMP <= '2026-05-05T13:17:28.705'
 
 ),
 
