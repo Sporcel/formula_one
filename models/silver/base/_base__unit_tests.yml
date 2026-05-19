@@ -4,8 +4,8 @@ unit_tests:
   - name: test_drivers_name_corrections_and_code
     description: >
       Comprueba que el modelo stg__drivers aplica correctamente las correcciones
-      manuales de base__driver_name_corrections y genera el CODE de tres letras
-      a partir del SURNAME corregido.
+      manuales de base__driver_name_corrections.
+      
     model: stg__drivers
 
     given:
