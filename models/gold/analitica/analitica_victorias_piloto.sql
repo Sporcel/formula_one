@@ -27,19 +27,11 @@ date_dim AS (
 
 ),
 
-victorias AS (
-
+INTERMEDIA AS (
     SELECT
-        r.ID_DRIVER,
+
         d.FORENAME || ' ' || d.SURNAME AS NAME_DRIVER,
-
-        r.ID_RACE,
-        ra.DATE_DAY,
-
         dd.YEAR_NUMBER AS NUM_YEAR,
-        dd.MONTH_OF_YEAR AS NUM_MONTH,
-        dd.MONTH_NAME AS NAME_MONTH,
-
         COUNT(*) AS NUM_VICTORIAS
 
     FROM results r
@@ -56,16 +48,21 @@ victorias AS (
     WHERE r.NUM_POSITION_ORDER = 1
 
     GROUP BY
-        r.ID_DRIVER,
-        d.FORENAME,
-        d.SURNAME,
-        r.ID_RACE,
-        ra.DATE_DAY,
-        dd.YEAR_NUMBER,
-        dd.MONTH_OF_YEAR,
-        dd.MONTH_NAME
+       ALL
 
+),
+
+TOP_10 AS (
+
+    SELECT
+
+        NAME_DRIVER,
+        SUM(NUM_VICTORIAS) AS TOTAL
+
+    FROM INTERMEDIA
+    QUALIIFY ROW_NUMBER() OVER (PARTITION BY NAME_DRIVER ORDER BY TOTAL DESC) < 10
 )
 
 SELECT *
 FROM victorias
+QUALIFY ROW_NUMBER() OVER (PARTITION BY NAME_DRIVER ORDER BY SUM (NUM_VICTORIAS) DESC) < 10
